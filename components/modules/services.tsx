@@ -11,8 +11,8 @@ import { cn, date, dateTime, daysBetween, nowIso, pkr } from '@/lib/format';
 import { Button, Card, DataTable, Drawer, Field, Input, Modal, Notice, PageHeader, QrCode, SearchInput, Segmented, Select, StatTile, StatusPill, Stepper, Textarea } from '@/components/ui';
 
 const FLOW = ['Submitted', 'Payment pending', 'Under review', 'Approved', 'Issued'] as const;
-const FEES: Record<ServiceRequest['type'], number> = { 'Visa recommendation letter': 2000, 'Certificate of Origin': 1500, 'Document attestation': 500, 'Membership verification letter': 1000, 'Recommendation letter': 1000 };
-const PREFIX: Record<ServiceRequest['type'], string> = { 'Visa recommendation letter': 'VL', 'Certificate of Origin': 'CO', 'Document attestation': 'AT', 'Membership verification letter': 'MV', 'Recommendation letter': 'RL' };
+const FEES: Record<ServiceRequest['type'], number> = { 'Visa recommendation letter': 7000, 'Certificate of Origin': 200, 'Document attestation': 2000, 'Membership verification letter': 1000, 'Recommendation letter': 4000, 'Invitation letter': 6000, 'To whom it may concern letter': 4000 };
+const PREFIX: Record<ServiceRequest['type'], string> = { 'Visa recommendation letter': 'VL', 'Certificate of Origin': 'CO', 'Document attestation': 'AT', 'Membership verification letter': 'MV', 'Recommendation letter': 'RL', 'Invitation letter': 'IL', 'To whom it may concern letter': 'TW' };
 
 export function ServicesModule() {
   const { state, update, toast, log, user, role } = useDemo();
@@ -154,7 +154,7 @@ function NewRequest({ onClose, onCreated }: { onClose: () => void; onCreated: (i
         const no = `SR-2026-${String(state.services.length + 700).padStart(5, '0')}`;
         update((d) => { d.services.unshift({ id, no, type, memberId, detail, country, travellers: travellers ? travellers.split(',').map((t) => t.trim()) : type === 'Visa recommendation letter' ? [rep.name] : undefined, fee: FEES[type], submitted: nowIso(), status: 'Submitted', checks, trail: [{ at: nowIso(), by: `${user.name} (${role})`, text: 'Request entered at counter' }] }); });
         log('Created service request', no, type);
-        toast('Request created', `${no} · member notified by SMS`, 'good');
+        toast('Request created', `${no} · member notified in the portal`, 'good');
         onCreated(id);
       }}>Create request</Button></>}>
       <div className="grid grid-cols-2 gap-4">

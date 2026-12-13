@@ -74,7 +74,7 @@ export function PaymentDialog({ invoiceId, onClose, channels = ['1Bill', 'Card',
           {channel === '1Bill' && (
             <div className="flex items-center gap-4 rounded-xl border border-dashed border-[var(--line-strong)] p-3">
               <QrCode value={inv.billRef} size={72} />
-              <div className="text-[12.5px] text-[var(--ink-2)]">The challan and SMS carry this reference. When the member pays from HBL, Meezan, UBL, JazzCash or any 1LINK bank, 1LINK asks the ERP for the amount, then confirms the payment — no staff entry is needed.</div>
+              <div className="text-[12.5px] text-[var(--ink-2)]">The challan, portal and email carry this reference. When the member pays from HBL, Meezan, UBL, JazzCash or any 1LINK bank, 1LINK asks the ERP for the amount, then confirms the payment — no staff entry is needed.</div>
             </div>
           )}
           {(channel === 'JazzCash' || channel === 'Easypaisa') && <Field label="Wallet mobile number"><Input value={mobile} onChange={(e) => setMobile(e.target.value)} /></Field>}
@@ -97,7 +97,7 @@ export function PaymentDialog({ invoiceId, onClose, channels = ['1Bill', 'Card',
       )}
       {phase === 'done' && receipt && (
         <div className="space-y-4">
-          <div className="flex items-center gap-3 rounded-xl bg-[var(--good-soft)] px-4 py-3 text-[var(--good-ink)]"><span className="grid size-8 place-items-center rounded-full bg-[var(--good)] text-white"><Check className="size-4" /></span><div><div className="text-[14px] font-semibold">{pkr(receipt.amount)} received</div><div className="text-[12px]">SMS and email receipt sent to {member.people[0].name}</div></div></div>
+          <div className="flex items-center gap-3 rounded-xl bg-[var(--good-soft)] px-4 py-3 text-[var(--good-ink)]"><span className="grid size-8 place-items-center rounded-full bg-[var(--good)] text-white"><Check className="size-4" /></span><div><div className="text-[14px] font-semibold">{pkr(receipt.amount)} received</div><div className="text-[12px]">Receipt sent to {member.people[0].name} — portal inbox, phone notification and email</div></div></div>
           <div className="rounded-xl border border-[var(--line)]">
             {[['Receipt', receipt.no], ['Channel', CHANNEL_INFO[receipt.channel].label], ['Provider reference', receipt.providerRef ?? '—'], ['Date', dateTime(receipt.date)], ['Voucher posted', receipt.voucherNo], ['Invoice', `${inv.no} → Paid`]].map(([k, v]) => (
               <div key={k} className="flex justify-between border-b border-[#f0f0ee] px-4 py-2 text-[13px] last:border-0"><span className="text-[var(--ink-3)]">{k}</span><span className="font-medium tnum">{v}</span></div>

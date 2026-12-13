@@ -84,6 +84,9 @@ body { background: var(--workspace); color: var(--ink); font-weight: 500; letter
 @keyframes scan { 0% { top: 8%; } 50% { top: 84%; } 100% { top: 8%; } }
 
 .anim-fade { animation: fade-up .28s ease-out both; }
+/* opacity only: a transform would trap fixed drawers and modals inside the page */
+@keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
+.anim-page { animation: fade-only .25s ease-out; }
 .anim-slide { animation: slide-in .22s ease-out both; }
 .anim-pop { animation: pop-in .18s ease-out both; }
 .pulse-ring { animation: pulse-ring 1.4s ease-out infinite; }

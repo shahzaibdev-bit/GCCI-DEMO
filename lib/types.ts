@@ -111,7 +111,7 @@ export type ServiceStatus = 'Submitted' | 'Payment pending' | 'Under review' | '
 export interface ServiceRequest {
   id: string;
   no: string;
-  type: 'Visa recommendation letter' | 'Certificate of Origin' | 'Document attestation' | 'Membership verification letter' | 'Recommendation letter';
+  type: 'Visa recommendation letter' | 'Certificate of Origin' | 'Document attestation' | 'Membership verification letter' | 'Recommendation letter' | 'Invitation letter' | 'To whom it may concern letter';
   memberId: string;
   detail: string;
   country: string;

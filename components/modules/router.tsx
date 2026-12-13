@@ -14,7 +14,8 @@ import { ApprovalsModule } from './approvals';
 import { ElectionsModule } from './elections';
 import { AccountsModule } from './accounts';
 import { SecurityModule } from './security';
-import { AssistantModule, CommitteesModule, DirectoryModule, ExhibitionsModule, PortalAdminModule, QueueModule, ReportsModule } from './ops';
+import { AiCentreModule } from './ai-centre';
+import { CommitteesModule, DirectoryModule, ExhibitionsModule, PortalAdminModule, QueueModule, ReportsModule } from './ops';
 
 const CUSTOM: Record<string, React.ComponentType> = {
   portal: PortalAdminModule,
@@ -32,7 +33,7 @@ const CUSTOM: Record<string, React.ComponentType> = {
   billing: BillingModule,
   directory: DirectoryModule,
   reports: ReportsModule,
-  assistant: AssistantModule,
+  assistant: AiCentreModule,
 };
 
 export function ModuleRouter({ slug }: { slug: string }) {

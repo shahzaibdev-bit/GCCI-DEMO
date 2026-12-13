@@ -88,7 +88,7 @@ export function QueueModule() {
     const n = rows.filter((r) => String(r.token).startsWith(prefix)).length + 31;
     const token = `${prefix}-${String(n).padStart(3, '0')}`;
     update((d) => { d.records.queue.push({ id: `q-${Date.now()}`, token, desk, visitor: 'Walk-in', issued: nowIso(), status: 'Waiting', counter: '' }); });
-    toast(`Token ${token} issued`, `${desk} desk · ${waiting.filter((w) => w.desk === desk).length} ahead · SMS with live position`, 'good');
+    toast(`Token ${token} issued`, `${desk} desk · ${waiting.filter((w) => w.desk === desk).length} ahead · live position on the member’s phone`, 'good');
   }
   function callNext(counter: string, deskName: string) {
     const next = waiting.find((w) => w.desk === deskName);
@@ -101,7 +101,7 @@ export function QueueModule() {
   }
   return (
     <div>
-      <PageHeader no={15} title="Queue & Counter Management" description="Visitors take a token at reception or by SMS. Counters call the next token; the hall screen and the member’s phone show the live position. Waiting and service times feed staff performance." />
+      <PageHeader no={15} title="Queue & Counter Management" description="Visitors take a token at reception or in the portal. Counters call the next token; the hall screen and the member’s phone show the live position. Waiting and service times feed staff performance." />
       <div className="mb-4 grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatTile label="Waiting now" value={waiting.length} />
         <StatTile label="Being served" value={serving.length} />
@@ -310,7 +310,7 @@ export function ReportsModule() {
 
 /* ---------------- 35 AI Assistant ---------------- */
 type Msg = { from: 'user' | 'bot'; text: string; sources?: string[]; table?: [string, string][] };
-export function AssistantModule() {
+export function AssistantModule({ embedded }: { embedded?: boolean } = {}) {
   const { state } = useDemo();
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'bot', text: 'Assalam-o-Alaikum. I answer questions from the ERP’s own records and the chamber’s rules, and I always show where the answer came from. I can only read data your role is allowed to see; I never change records.' }]);
   const [input, setInput] = useState('');
@@ -355,7 +355,7 @@ export function AssistantModule() {
   const suggestions = ['How many defaulters do we have?', 'Who is eligible to vote?', 'How many women-led member firms?', 'Visa letters by country this year', 'What is our surplus this year?', 'What are the renewal fees?'];
   return (
     <div>
-      <PageHeader no={35} title="AI Assistant" description="Ask in plain English or Urdu. Answers come only from GCCI’s own records and documents, respect the user’s permissions, and always cite their source. The assistant reads; it never changes data." />
+      {!embedded && <PageHeader no={35} title="AI Assistant" description="Ask in plain English or Urdu. Answers come only from GCCI’s own records and documents, respect the user’s permissions, and always cite their source. The assistant reads; it never changes data." />}
       <Card className="mx-auto flex h-[calc(100dvh-220px)] max-w-[900px] flex-col overflow-hidden">
         <div className="thin-scroll flex-1 space-y-4 overflow-y-auto p-5">
           {msgs.map((m, i) => (
@@ -386,7 +386,7 @@ export function PortalAdminModule() {
   const usage = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => ({ m, logins: [420, 510, 690, 980, 1140, 1320][i], payments: [60, 74, 110, 160, 210, 245][i] }));
   return (
     <div>
-      <PageHeader no={2} title="Member Online Portal" description="Members log in with mobile OTP to renew, pay, download certificates, apply for services and committees, update documents and see their complete record — without visiting the chamber."
+      <PageHeader no={2} title="Member Online Portal" description="Members sign in with a password, Google account or fingerprint (no SMS codes) to renew, pay, download certificates, apply for services and committees, update documents and see their complete record — without visiting the chamber."
         actions={<Link href="/member-portal" target="_blank"><Button variant="primary" icon={<ExternalLink className="size-4" />}>Open the portal as a member</Button></Link>} />
       <div className="mb-4 grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatTile label="Members registered on portal" value="1,964" hint="69% of active members" delta="+12%" />

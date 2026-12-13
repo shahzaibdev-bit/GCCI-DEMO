@@ -3,7 +3,7 @@ import type {
   MemberDocument, MemberStatus, Nomination, Notice, Person, Receipt, ServiceRequest, Voucher, VoterObjection, PaymentChannel,
 } from './types';
 
-export const DATA_VERSION = 6;
+export const DATA_VERSION = 8;
 
 function rng(seed: number) {
   let a = seed;
@@ -71,6 +71,7 @@ function makePerson(role: Person['role'], gender: Person['gender'], idx: number)
 function makeMembers(): Member[] {
   const used = new Set<string>();
   const members: Member[] = [];
+  let fanDue = false; // the portal demo signs in a fan maker whose renewal is due
   for (let i = 0; i < 148; i++) {
     const sector = pick(SECTORS);
     let firm = '';
@@ -99,6 +100,7 @@ function makeMembers(): Member[] {
     else if (roll < 0.1) status = 'Suspended';
     else if (roll < 0.13) status = 'Cancelled';
     else if (roll < 0.2) status = 'Due for renewal';
+    if (!fanDue && sector === 'Electric fans' && status === 'Active' && joinedYear < 2015) { status = 'Due for renewal'; fanDue = true; }
     const prefix = cls === 'Corporate' ? 'C' : 'A';
     const no = status === 'Applied' ? `APP-2026-${pad(i + 300, 4)}` : `GCCI/${prefix}/${joinedYear}/${pad(i + 101)}`;
     const ntn = `${pad(int(1000000, 9999999), 7)}-${int(1, 9)}`;
@@ -223,7 +225,7 @@ members.forEach((m) => {
 
 // Services
 const SERVICE_TYPES: ServiceRequest['type'][] = ['Visa recommendation letter', 'Visa recommendation letter', 'Certificate of Origin', 'Certificate of Origin', 'Document attestation', 'Membership verification letter', 'Recommendation letter'];
-const SERVICE_FEE: Record<ServiceRequest['type'], number> = { 'Visa recommendation letter': 7000, 'Certificate of Origin': 200, 'Document attestation': 1000, 'Membership verification letter': 1000, 'Recommendation letter': 1500 };
+const SERVICE_FEE: Record<ServiceRequest['type'], number> = { 'Visa recommendation letter': 7000, 'Certificate of Origin': 200, 'Document attestation': 2000, 'Membership verification letter': 1000, 'Recommendation letter': 4000, 'Invitation letter': 6000, 'To whom it may concern letter': 4000 };
 const services: ServiceRequest[] = [];
 const serviceMembers = active.slice(0, 80);
 for (let i = 0; i < 46; i++) {
@@ -406,7 +408,7 @@ const audit: AuditEntry[] = Array.from({ length: 40 }, (_, i) => {
 const notices: Notice[] = [
   { id: 'n1', at: daysAgo(0, 9), title: '3 approvals waiting for you', detail: 'Including a two-officer edit already approved by SVP', href: '/approvals', tone: 'warning', read: false },
   { id: 'n2', at: daysAgo(0, 8), title: 'Integrity check passed', detail: 'Nightly digest verified and sent to President & SG', href: '/security', tone: 'good', read: false },
-  { id: 'n3', at: daysAgo(1, 16), title: '14 representative CNICs expire within 60 days', detail: 'Reminders sent by SMS and WhatsApp', href: '/documents', tone: 'warning', read: false },
+  { id: 'n3', at: daysAgo(1, 16), title: '14 representative CNICs expire within 60 days', detail: 'Reminders sent in the portal, by phone notification and email', href: '/documents', tone: 'warning', read: false },
   { id: 'n4', at: daysAgo(1, 12), title: '4 bank lines unmatched', detail: 'HBL 0042 statement imported this morning', href: '/accounts?tab=reconciliation', tone: 'info', read: true },
   { id: 'n5', at: daysAgo(2, 11), title: 'Letter pending scan for 3 days', detail: 'GCCI/LTR/2026/0414 finalized but signed copy not uploaded', href: '/correspondence', tone: 'critical', read: true },
 ];
@@ -475,17 +477,17 @@ const records: Record<string, GenericRecord[]> = {
   ]),
   committeeApps: g('ca', active.slice(50, 62).map((m, i) => ({ member: m.firm, memberId: m.id, committee: COMMITTEES[i % 7].name, type: COMMITTEES[i % 7].type, preference: (i % 3) + 1, applied: daysAgo(int(1, 12)), status: i < 7 ? 'Pending' : i < 10 ? 'Approved' : 'Waitlisted', position: i >= 7 && i < 10 ? 'Member' : '' }))),
   whatsapp: g('wa', [
-    { campaign: 'Renewal 2027-28 reminder (first)', channel: 'WhatsApp + SMS', audience: 'All active members', recipients: 118, delivered: 112, failed: 6, cost: 2360, status: 'Sent', sent: daysAgo(1) },
+    { campaign: 'Renewal 2027-28 reminder (first)', channel: 'Portal + app notification', audience: 'All active members', recipients: 118, delivered: 112, failed: 6, cost: 0, status: 'Sent', sent: daysAgo(1) },
     { campaign: 'CNIC expiry — 30-day reminder', channel: 'WhatsApp', audience: 'Representatives with expiring CNIC', recipients: 14, delivered: 14, failed: 0, cost: 280, status: 'Sent', sent: daysAgo(2) },
     { campaign: 'Seminar: Export finance schemes', channel: 'Email + WhatsApp', audience: 'Exporters (sector filter)', recipients: 54, delivered: 51, failed: 3, cost: 1020, status: 'Sent', sent: daysAgo(4) },
-    { campaign: 'EC meeting notice 4/2026-27', channel: 'SMS + Email', audience: 'Executive Committee', recipients: 23, delivered: 23, failed: 0, cost: 230, status: 'Sent', sent: daysAgo(5) },
+    { campaign: 'EC meeting notice 4/2026-27', channel: 'Portal + email', audience: 'Executive Committee', recipients: 23, delivered: 23, failed: 0, cost: 0, status: 'Sent', sent: daysAgo(5) },
     { campaign: 'Budget proposals call — Urdu', channel: 'WhatsApp', audience: 'All members', recipients: 140, delivered: 0, failed: 0, cost: 0, status: 'Scheduled', sent: iso(2026, 12, 15, 10) },
   ]),
   chats: g('ch', [
     { from: '0300-41•••82', member: memberName(4), question: 'Meri membership ki fee kitni baqi hai?', bot: 'Your dues are PKR 0. Membership valid till 30 Jun 2027.', handled: 'Bot', at: daysAgo(0, 10) },
     { from: '0321-77•••10', member: memberName(9), question: 'Visa letter status SR-2026-0841?', bot: 'SR-2026-0841 is Under review with the Services Desk.', handled: 'Bot', at: daysAgo(0, 9) },
     { from: '0333-60•••45', member: memberName(13), question: 'I want to talk to someone about a dispute', bot: 'Transferred to Secretariat (Umer Farooq).', handled: 'Staff', at: daysAgo(1, 15) },
-    { from: '0345-12•••90', member: memberName(21), question: 'Voter number?', bot: 'Voter lists are published on 1 Jul 2027. You will receive an SMS.', handled: 'Bot', at: daysAgo(1, 12) },
+    { from: '0345-12•••90', member: memberName(21), question: 'Voter number?', bot: 'Voter lists are published on 1 Jul 2027. You will get a notice in your portal inbox.', handled: 'Bot', at: daysAgo(1, 12) },
   ]),
   tasks: g('t', [
     { title: 'Reply to FBR SRO query (IN/2026/000461)', owner: 'Umer Farooq', source: 'Inward diary', due: daysAgo(-2), priority: 'High', status: 'In progress' },
@@ -598,6 +600,35 @@ const records: Record<string, GenericRecord[]> = {
     { caseNo: 'DSP-2026-011', type: 'Member vs member', complainant: memberName(20), respondent: memberName(44), amount: 780000, nextHearing: '', stage: 'Settled amicably', bench: 'Bench A' },
     { caseNo: 'CRT-2025-003', type: 'Court case (GCCI)', complainant: 'GCCI', respondent: 'Former contractor — building works', amount: 3100000, nextHearing: iso(2027, 1, 22, 10), stage: 'Civil court — arguments', bench: 'Civil Judge, Gujranwala' },
   ]),
+  opportunities: g('op', [
+    { kind: 'Buyer enquiry', title: 'Saudi buyer needs 12,000 ceiling fans a year', source: 'Al-Rajhi Trading, Riyadh (via TDAP)', date: daysAgo(3), sectors: ['Electric fans'], deadline: iso(2026, 12, 28), status: 'Published', reach: 14,
+      summaryEn: 'A Riyadh distributor wants 56-inch ceiling fans, 12,000 units a year, with Saudi SASO certification. Samples by 28 December.', summaryUr: 'Riyadh ka distributor saal ke 12,000 ceiling fans (56 inch) lena chahta hai. SASO certificate zaroori hai. Samples 28 December tak.',
+      detail: 'Specifications: 56-inch, 220V/60Hz, copper winding, 3-year warranty. Price basis FOB Karachi. Interested members should express interest through the portal; GCCI shares the buyer contact after verifying the member is active.' },
+    { kind: 'SRO', title: 'SRO 1842(I)/2026: revised withholding tax rates', source: 'Federal Board of Revenue', date: daysAgo(7), sectors: ['All'], status: 'Published', reach: 2840,
+      summaryEn: 'From 1 January, withholding tax on supplies by filers goes from 4.5% to 5%. Non-filers pay double. Check your ATL status before invoicing.', summaryUr: '1 January se filer ke supplies par withholding tax 4.5% se 5% ho jayega. Non-filer ko double dena hoga. Invoice se pehle apna ATL status check karein.',
+      detail: 'Applies to payments for supply of goods under section 153(1)(a). The Taxation Committee is preparing a representation on behalf of members; send your comments by 20 December.' },
+    { kind: 'Trade fair', title: 'Canton Fair 2027: GCCI delegation to Guangzhou', source: 'GCCI Trade Delegations', date: daysAgo(4), sectors: ['Electric fans', 'Electric motors', 'Sanitary fittings', 'Auto parts', 'Packaging'], deadline: iso(2027, 1, 31), status: 'Published', reach: 610,
+      summaryEn: 'Join the GCCI delegation, 15–19 April 2027. Cost share PKR 450,000 covers flights, hotel and fair badge. Visa letters issued by GCCI.', summaryUr: 'GCCI ke delegation ke saath 15–19 April 2027 Canton Fair jayein. Kharcha PKR 450,000 (flight, hotel, badge). Visa letter GCCI degi.',
+      detail: 'Registration closes 31 January. 18 of 25 seats are taken. Members must be active and have a valid passport with at least 6 months validity.' },
+    { kind: 'Trade fair', title: 'Ambiente Frankfurt: cutlery and kitchenware buyers', source: 'TDAP trade fair calendar', date: daysAgo(9), sectors: ['Cutlery'], deadline: iso(2027, 1, 5), status: 'Published', reach: 120,
+      summaryEn: 'TDAP is offering subsidised stalls in the Pakistan pavilion for cutlery and kitchenware makers. Apply through GCCI by 5 January.', summaryUr: 'TDAP cutlery aur kitchenware walon ko Pakistan pavilion mein subsidised stall de raha hai. 5 January tak GCCI ke zariye apply karein.',
+      detail: 'Subsidy covers 80% of stall rent for first-time exhibitors. GCCI forwards applications with a membership verification letter.' },
+    { kind: 'Event', title: 'Seminar: export finance schemes by SBP and EXIM Bank', source: 'GCCI Events', date: daysAgo(5), sectors: ['All'], deadline: iso(2026, 12, 19), status: 'Published', reach: 2840,
+      summaryEn: 'Learn how to get low-cost export finance. 19 December, 3 pm, Main Hall. Free for members; register online.', summaryUr: 'Kam sood par export finance kaise lein, yeh seekhein. 19 December, 3 baje, Main Hall. Members ke liye free; online register karein.',
+      detail: 'Speakers from State Bank of Pakistan and EXIM Bank. Bring your questions on EFS and LTFF.' },
+    { kind: 'Circular', title: 'Budget proposals 2027-28: send yours by 15 January', source: 'Standing Committee on Taxation', date: daysAgo(2), sectors: ['All'], deadline: iso(2027, 1, 15), status: 'Published', reach: 2840,
+      summaryEn: 'GCCI will send the business community’s budget proposals to FBR and the Ministry of Finance. Tell us what is hurting your business.', summaryUr: 'GCCI karobari biradari ki budget tajaweez FBR aur Finance Ministry ko bhejegi. Batayein aap ke karobar ko kya masla hai.',
+      detail: 'Submit through the portal (Help → Raise an issue → Budget proposal) or in writing to the Secretary General.' },
+    { kind: 'Buyer enquiry', title: 'Egyptian contractor needs sanitary fittings for a hotel', source: 'Nile Build Co., Cairo', date: daysAgo(6), sectors: ['Sanitary fittings'], deadline: iso(2027, 1, 10), status: 'Published', reach: 9,
+      summaryEn: 'Taps, mixers and shower sets for a 400-room hotel in Cairo. Quotation needed by 10 January.', summaryUr: 'Cairo ke 400 kamron wale hotel ke liye taps, mixers aur shower sets chahiye. Quotation 10 January tak.',
+      detail: 'Chrome finish, WRAS or equivalent certification preferred. Delivery in two lots, June and September 2027.' },
+    { kind: 'Circular', title: 'Gas supply schedule for industry this winter', source: 'SNGPL Gujranwala', date: daysAgo(1), sectors: ['Steel & iron', 'Ceramics', 'Textile & hosiery', 'Food processing'], status: 'Published', reach: 780,
+      summaryEn: 'Industrial gas supply will be off on Sundays and from 6 pm to 10 pm daily until 28 February. Plan your shifts.', summaryUr: '28 February tak industry ki gas Sunday aur roz shaam 6 se raat 10 baje tak band rahegi. Apni shifts us hisaab se rakhein.',
+      detail: 'GCCI’s Industry Committee has asked SNGPL to exempt export-oriented units. We will update members after the meeting on 18 December.' },
+    { kind: 'Event', title: 'Gujranwala Expo 2027: stall booking open', source: 'GCCI Exhibitions', date: daysAgo(5), sectors: ['All'], deadline: iso(2027, 1, 31), status: 'Published', reach: 2840,
+      summaryEn: '20–23 February 2027 at the Expo Centre. 160 stalls, 112 booked. Members get priority until 31 January.', summaryUr: '20–23 February 2027, Expo Centre. 160 stalls mein se 112 book ho chuke. 31 January tak members ko pehle mauqa.',
+      detail: 'Stall sizes 3×3 m (PKR 150,000), 4×3 m (PKR 190,000) and 6×4 m (PKR 280,000). Book and pay from the portal.' },
+  ]),
   trade: g('tr', [
     { enquiry: 'Ceiling fans — 12,000 units/yr', buyer: 'Al-Rajhi Trading, Riyadh', country: 'Saudi Arabia', sector: 'Electric fans', received: daysAgo(3), matched: 14, status: 'Shared with members' },
     { enquiry: 'Sanitary fittings for hotel project', buyer: 'Nile Build Co., Cairo', country: 'Egypt', sector: 'Sanitary fittings', received: daysAgo(6), matched: 9, status: 'Shared with members' },
@@ -627,13 +658,13 @@ const records: Record<string, GenericRecord[]> = {
     return { stall: `${hall}-${String(n).padStart(2, '0')}`, hall, size, rate, status: booked ? 'Booked' : held ? 'On hold' : 'Available', exhibitor: booked || held ? memberName(i * 3) : '', paid: booked ? (roll < 4 ? rate : Math.round(rate / 2)) : 0 };
   })),
   users: g('us', [
-    { user: 'Secretary General', roles: 'Secretary General, Approver (two-officer)', scope: 'All records', lastLogin: daysAgo(0, 9), mfa: 'OTP', status: 'Active' },
-    { user: 'President', roles: 'Office bearer, Approver (two-officer)', scope: 'All records (view)', lastLogin: daysAgo(0, 8), mfa: 'OTP', status: 'Active' },
-    { user: 'Ahmed Raza', roles: 'Membership Officer', scope: 'Membership', lastLogin: daysAgo(0, 9), mfa: 'OTP (outside office)', status: 'Active' },
-    { user: 'Nabeel Akram', roles: 'Accounts Officer (limit PKR 250,000)', scope: 'Accounts', lastLogin: daysAgo(0, 9), mfa: 'OTP', status: 'Active' },
-    { user: 'Umer Farooq', roles: 'Services Officer', scope: 'Services, Correspondence (draft)', lastLogin: daysAgo(0, 10), mfa: 'OTP (outside office)', status: 'Active' },
-    { user: 'Rashid Mehmood', roles: 'Record Room Clerk', scope: 'Diary, Files', lastLogin: daysAgo(0, 9), mfa: 'OTP (outside office)', status: 'Active' },
-    { user: 'External Auditor', roles: 'Auditor (read-only)', scope: 'Accounts FY 2025-26', lastLogin: daysAgo(12, 11), mfa: 'OTP', status: 'Expires 31 Dec' },
+    { user: 'Secretary General', roles: 'Secretary General, Approver (two-officer)', scope: 'All records', lastLogin: daysAgo(0, 9), mfa: 'Authenticator app', status: 'Active' },
+    { user: 'President', roles: 'Office bearer, Approver (two-officer)', scope: 'All records (view)', lastLogin: daysAgo(0, 8), mfa: 'Authenticator app', status: 'Active' },
+    { user: 'Ahmed Raza', roles: 'Membership Officer', scope: 'Membership', lastLogin: daysAgo(0, 9), mfa: 'Authenticator app (outside office)', status: 'Active' },
+    { user: 'Nabeel Akram', roles: 'Accounts Officer (limit PKR 250,000)', scope: 'Accounts', lastLogin: daysAgo(0, 9), mfa: 'Authenticator app', status: 'Active' },
+    { user: 'Umer Farooq', roles: 'Services Officer', scope: 'Services, Correspondence (draft)', lastLogin: daysAgo(0, 10), mfa: 'Authenticator app (outside office)', status: 'Active' },
+    { user: 'Rashid Mehmood', roles: 'Record Room Clerk', scope: 'Diary, Files', lastLogin: daysAgo(0, 9), mfa: 'Authenticator app (outside office)', status: 'Active' },
+    { user: 'External Auditor', roles: 'Auditor (read-only)', scope: 'Accounts FY 2025-26', lastLogin: daysAgo(12, 11), mfa: 'Authenticator app', status: 'Expires 31 Dec' },
   ]),
 };
 

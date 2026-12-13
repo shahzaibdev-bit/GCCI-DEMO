@@ -39,7 +39,7 @@ export function SecurityModule() {
       <div className="mb-4 grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatTile label="Last integrity check" value={relative(state.integrity.lastCheck)} hint={<span className="flex items-center gap-1 text-[var(--good-ink)]"><Check className="size-3.5" />All checks passed</span>} />
         <StatTile label="Audit entries (30 days)" value="18,412" hint={`${state.audit.filter((a) => a.sensitive).length} sensitive in view`} />
-        <StatTile label="Users with OTP" value="7 / 7" hint="OTP outside office network" />
+        <StatTile label="Users with 2-step sign-in" value="7 / 7" hint="Authenticator app code outside office network" />
         <StatTile label="Break-glass uses (year)" value="0" hint="Two-person emergency access" />
       </div>
       <Card>
@@ -107,7 +107,7 @@ export function SecurityModule() {
             <div className="space-y-3">
               <div className="text-[14px] font-semibold">Emergency (break-glass) access</div>
               <p className="text-[13px] text-[var(--ink-2)]">The database administrator password is split in two halves held by the President and the Secretary General in sealed envelopes. Using it needs both people, is recorded, and alerts the Executive Committee.</p>
-              <Notice tone="warning" title="Every use is reported">An SMS and email go to all office bearers within one minute of use, and the next integrity check flags the session.</Notice>
+              <Notice tone="warning" title="Every use is reported">An email and app alert go to all office bearers within one minute of use, and the next integrity check flags the session.</Notice>
               <Button variant="danger" icon={<KeyRound className="size-4" />} onClick={() => setBg(true)}>Simulate emergency access</Button>
             </div>
             <div className="rounded-xl border border-[var(--line)] p-4 text-[13px]">

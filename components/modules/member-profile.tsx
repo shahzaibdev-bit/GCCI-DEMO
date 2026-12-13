@@ -74,7 +74,7 @@ export function MemberProfile({ id }: { id: string }) {
           <div className="flex flex-col items-end gap-3">
             <div className="text-right"><div className="text-[11.5px] text-[var(--ink-3)]">Outstanding</div><div className={cn('font-[family-name:var(--font-display)] text-[22px] font-bold tnum', due > 0 ? 'text-[var(--critical-ink)]' : 'text-[var(--good-ink)]')}>{pkr(due)}</div></div>
             <div className="flex flex-wrap justify-end gap-2">
-              <Button size="sm" icon={<MessageSquare className="size-3.5" />} onClick={() => { log('Sent SMS', m.no); toast('SMS sent', `To ${rep.mobile}`, 'info'); }}>SMS</Button>
+              <Button size="sm" icon={<MessageSquare className="size-3.5" />} onClick={() => { log('Sent portal message', m.no); toast('Message sent', 'Portal inbox, phone notification and email', 'info'); }}>Message</Button>
               <Button size="sm" icon={<Pencil className="size-3.5" />} onClick={() => setEditOpen(true)}>Request change</Button>
               <Button size="sm" icon={<Printer className="size-3.5" />} onClick={() => setCertOpen(true)} disabled={m.status === 'Applied'}>Certificate</Button>
               {due > 0 && <Button size="sm" variant="primary" icon={<CreditCard className="size-3.5" />} onClick={() => setPayInvoice(invoices.find((i) => i.status === 'Unpaid' || i.status === 'Partially paid')!.id)}>Collect {pkr(due, { compact: true })}</Button>}

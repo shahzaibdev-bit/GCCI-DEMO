@@ -56,7 +56,7 @@ export const NAV: NavGroup[] = [
   ] },
   { key: 'G', icon: ChartPie, label: 'Reports & Intelligence', items: [
     { no: 34, slug: 'reports', label: 'Reports & Dashboards', icon: LineChart, desc: 'Every report with filters and PDF/Excel export' },
-    { no: 35, slug: 'assistant', label: 'AI Assistant', icon: Bot, desc: 'Ask questions, get answers with cited reports' },
+    { no: 35, slug: 'assistant', label: 'AI Centre', icon: Bot, desc: 'Staff AI workflows, Ask the ERP, guardrails and cost' },
   ] },
 ];
 

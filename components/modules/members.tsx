@@ -64,7 +64,7 @@ export function MembersModule() {
       t.history.unshift({ id: `h-${Date.now()}`, date: nowIso(), area: 'Membership', text: `Application approved — membership no. ${no} allotted`, ref: no });
     });
     log('Approved membership application', no, `${x.firm} · ${x.cls}`);
-    toast(`${x.firm} approved`, `Membership no. ${no} allotted · certificate queued for printing · welcome SMS sent`, 'good');
+    toast(`${x.firm} approved`, `Membership no. ${no} allotted · certificate queued for printing · welcome email and portal login sent`, 'good');
   }
 
   function reviewDoc(memberId: string, docId: string, ok: boolean, reason?: string) {
@@ -75,7 +75,7 @@ export function MembersModule() {
       t.status = ok ? 'Approved' : 'Rejected'; t.reviewer = user.name; t.reason = reason;
     });
     log(ok ? 'Approved document' : 'Rejected document', x.no, `${doc.type}${reason ? ` — ${reason}` : ''}`);
-    toast(ok ? 'Document approved' : 'Document rejected', ok ? `${doc.type} · ${x.firm}` : `Member notified by SMS: “${reason}”`, ok ? 'good' : 'warning');
+    toast(ok ? 'Document approved' : 'Document rejected', ok ? `${doc.type} · ${x.firm}` : `Member notified in the portal: “${reason}”`, ok ? 'good' : 'warning');
   }
 
   const counts = {
@@ -150,7 +150,7 @@ export function MembersModule() {
                   </ul>
                   <div className="mt-3 flex flex-wrap justify-end gap-2">
                     <Button size="sm" variant="ghost" onClick={() => router.push(`/member/${x.id}`)}>Open file</Button>
-                    <Button size="sm" variant="danger" onClick={() => { update((d) => { d.members.find((y) => y.id === x.id)!.status = 'Cancelled'; }); log('Rejected application', x.no, 'Incomplete documents'); toast('Application returned', `${x.firm} notified with reasons by SMS and email`, 'warning'); }}>Return</Button>
+                    <Button size="sm" variant="danger" onClick={() => { update((d) => { d.members.find((y) => y.id === x.id)!.status = 'Cancelled'; }); log('Rejected application', x.no, 'Incomplete documents'); toast('Application returned', `${x.firm} notified with reasons in the portal and by email`, 'warning'); }}>Return</Button>
                     <Button size="sm" variant="primary" icon={<BadgeCheck className="size-3.5" />} onClick={() => approveApplication(x)}>Approve & allot number</Button>
                   </div>
                 </div>
@@ -177,13 +177,13 @@ export function MembersModule() {
 
         {tab === 'expiry' && (
           <>
-            <div className="px-4 pt-3"><Notice tone="serious" title="An expired representative CNIC blocks services, committee entry and the voter list">The system sends reminders 60, 30 and 7 days before expiry by SMS and WhatsApp. The member uploads the renewed CNIC in the portal; the previous copy is kept as history.</Notice></div>
+            <div className="px-4 pt-3"><Notice tone="serious" title="An expired representative CNIC blocks services, committee entry and the voter list">The system sends reminders 60, 30 and 7 days before expiry in the portal, by phone notification and email. The member uploads the renewed CNIC in the portal; the previous copy is kept as history.</Notice></div>
             <DataTable rows={expiring.sort((a, b) => a.days - b.days)} columns={[
               { key: 'person', label: 'Person', render: (r) => <div><div className="font-medium">{r.person.name}</div><div className="text-[11.5px] text-[var(--ink-3)]">{r.person.role} · {maskCnic(r.person.cnic)}</div></div> },
               { key: 'member', label: 'Member', render: (r) => r.member.firm },
               { key: 'exp', label: 'CNIC expiry', render: (r) => date(r.person.cnicExpiry) },
               { key: 'days', label: 'Status', render: (r) => <StatusPill status={r.days < 0 ? `Expired ${-r.days} days ago` : `${r.days} days left`} tone={r.days < 0 ? 'critical' : r.days < 15 ? 'serious' : 'warning'} /> },
-              { key: 'act', label: '', align: 'right', render: (r) => <Button size="sm" icon={<Bell className="size-3.5" />} onClick={(e) => { e.stopPropagation(); log('Sent CNIC reminder', r.member.no, r.person.name); toast('Reminder sent', `SMS + WhatsApp to ${r.person.mobile}`, 'info'); }}>Remind</Button> },
+              { key: 'act', label: '', align: 'right', render: (r) => <Button size="sm" icon={<Bell className="size-3.5" />} onClick={(e) => { e.stopPropagation(); log('Sent CNIC reminder', r.member.no, r.person.name); toast('Reminder sent', 'Portal inbox, phone notification and email', 'info'); }}>Remind</Button> },
             ]} />
           </>
         )}
@@ -198,7 +198,7 @@ export function MembersModule() {
 function RejectDialog({ onClose, onConfirm }: { onClose: () => void; onConfirm: (reason: string) => void }) {
   const [reason, setReason] = useState('Image is not readable — please upload a clear scan of both sides');
   return (
-    <Modal open onClose={onClose} title="Reject document" subtitle="The member sees this reason in the portal and by SMS" footer={<><Button onClick={onClose}>Cancel</Button><Button variant="danger" onClick={() => onConfirm(reason)}>Reject document</Button></>}>
+    <Modal open onClose={onClose} title="Reject document" subtitle="The member sees this reason in the portal and by email" footer={<><Button onClick={onClose}>Cancel</Button><Button variant="danger" onClick={() => onConfirm(reason)}>Reject document</Button></>}>
       <Field label="Reason"><Textarea value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
     </Modal>
   );
@@ -249,7 +249,7 @@ function RegisterWizard({ onClose }: { onClose: () => void }) {
       d.invoices.unshift({ id: `inv-${Date.now()}`, no: `INV-2026-${String(d.invoices.length + 900).padStart(5, '0')}`, memberId: id, head: 'Admission fee', description: `Admission fee + annual subscription 2026-27 (${f.cls})`, amount: fee.admission + fee.annual, paid: 0, issued: at, due: new Date(Date.now() + 14 * 864e5).toISOString(), status: 'Unpaid', billRef: `1007890${String(Date.now()).slice(-5)}` });
     });
     log('Registered new applicant', no, f.firm);
-    toast('Application registered', `${no} · admission invoice with 1Bill reference sent by SMS`, 'good');
+    toast('Application registered', `${no} · admission invoice with 1Bill reference sent by email and portal`, 'good');
     onClose();
     router.push(`/member/${id}`);
   }
@@ -339,7 +339,7 @@ function RegisterWizard({ onClose }: { onClose: () => void }) {
             <div className="flex justify-between text-[13px]"><span>Annual subscription 2026-27</span><span className="tnum">{pkr(fee.annual)}</span></div>
             <div className="mt-2 flex justify-between border-t border-[var(--line)] pt-2 text-[14px] font-semibold"><span>Total</span><span className="tnum">{pkr(fee.admission + fee.annual)}</span></div>
           </div>
-          <Notice tone="info" title="What happens next">The applicant gets an SMS with the 1Bill reference. Once paid and documents are approved, the Membership Officer approves and the system allots the membership number, prints the certificate and adds the firm to the register.</Notice>
+          <Notice tone="info" title="What happens next">The applicant gets an email and portal notice with the 1Bill reference. Once paid and documents are approved, the Membership Officer approves and the system allots the membership number, prints the certificate and adds the firm to the register.</Notice>
         </div>
       )}
     </Modal>

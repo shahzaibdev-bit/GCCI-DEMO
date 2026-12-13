@@ -61,7 +61,7 @@ export function BillingModule() {
       });
       log('Generated renewal invoices', 'Renewal 2027-28', `${eligible.length} invoices · 1Bill references registered with 1LINK`);
       setRunState('done');
-      toast('Renewal run complete', `${eligible.length} invoices · ${eligible.length} SMS + WhatsApp queued for 1 January`, 'good');
+      toast('Renewal run complete', `${eligible.length} invoices · ${eligible.length} portal, app and email reminders queued for 1 January`, 'good');
     }, 1800);
   }
 
@@ -133,7 +133,7 @@ export function BillingModule() {
           <div className="grid gap-5 p-5 lg:grid-cols-2">
             <div className="space-y-3">
               <h3 className="text-[15px] font-semibold">Annual renewal run — membership year 2027-28</h3>
-              <p className="text-[13px] text-[var(--ink-2)]">One click raises a renewal invoice for every active member, registers each 1Bill reference with 1LINK and schedules SMS, WhatsApp and email on 1 January. Reminders repeat on 1 February and 1 March; unpaid members become defaulters after 31 March.</p>
+              <p className="text-[13px] text-[var(--ink-2)]">One click raises a renewal invoice for every active member, registers each 1Bill reference with 1LINK and schedules portal, phone-app and email reminders on 1 January. Reminders repeat on 1 February and 1 March; unpaid members become defaulters after 31 March.</p>
               <div className="grid grid-cols-2 gap-3 text-[13px]">
                 {[['Corporate members', `${state.members.filter((m) => m.cls === 'Corporate' && (m.status === 'Active' || m.status === 'Due for renewal')).length} × PKR 5,500`], ['Associate members', `${state.members.filter((m) => m.cls === 'Associate' && (m.status === 'Active' || m.status === 'Due for renewal')).length} × PKR 3,500`], ['Notice date', '01 Jan 2027'], ['Defaulter cut-off', '31 Mar 2027']].map(([k, v]) => <div key={k} className="rounded-xl bg-[var(--surface-2)] p-3 ring-1 ring-[var(--line)]"><div className="text-[11.5px] text-[var(--ink-3)]">{k}</div><div className="font-semibold">{v}</div></div>)}
               </div>
@@ -142,7 +142,7 @@ export function BillingModule() {
               {runState === 'done' && <Notice tone="good" title="Renewal invoices generated">Members see them in the portal now. Messages go out on 1 January.</Notice>}
             </div>
             <div className="rounded-xl border border-[var(--line)] p-4">
-              <div className="mb-3 text-[13px] font-semibold">SMS preview (English / Urdu)</div>
+              <div className="mb-3 text-[13px] font-semibold">Reminder preview (English / Urdu)</div>
               <div className="rounded-xl bg-[#f4f4f2] p-3 text-[13px]">GCCI: Dear Member, your membership renewal 2027-28 of Rs. 5,500 is due. Pay via any bank app / ATM using 1Bill ID 1007891000123 by 31-Mar-2027. Info: 055-3256701</div>
               <div className="mt-2 rounded-xl bg-[#f4f4f2] p-3 text-right text-[13px]" dir="rtl">جی سی سی آئی: محترم ممبر، ممبرشپ تجدید 2027-28 کی فیس 5,500 روپے واجب الادا ہے۔ کسی بھی بینک ایپ سے 1Bill آئی ڈی 1007891000123 کے ذریعے 31 مارچ تک ادا کریں۔</div>
             </div>

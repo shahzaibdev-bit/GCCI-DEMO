@@ -104,7 +104,7 @@ export function ElectionsModule() {
                 <ul className="mt-2 space-y-1 text-[12.5px]">{o.voters.map((v) => <li key={v.memberId} className="flex items-center gap-2"><UserX className="size-3.5 text-[var(--ink-3)]" /><span className="font-medium">{memberById[v.memberId]?.firm}</span><span className="text-[var(--ink-3)]">— {v.reason}</span></li>)}</ul>
                 {(o.status === 'Filed' || o.status === 'Hearing fixed') && (
                   <div className="mt-3 flex justify-end gap-2">
-                    {o.status === 'Filed' && <Button size="sm" onClick={() => { update((d) => { d.objections.find((x) => x.id === o.id)!.status = 'Hearing fixed'; }); toast('Hearing fixed for 22 Jul', 'Both parties notified by SMS and letter', 'info'); }}>Fix hearing</Button>}
+                    {o.status === 'Filed' && <Button size="sm" onClick={() => { update((d) => { d.objections.find((x) => x.id === o.id)!.status = 'Hearing fixed'; }); toast('Hearing fixed for 22 Jul', 'Both parties notified by SMS and letter (election notice)', 'info'); }}>Fix hearing</Button>}
                     <Button size="sm" variant="danger" onClick={() => { update((d) => { d.objections.find((x) => x.id === o.id)!.status = 'Rejected'; }); log('Objection rejected', o.no); toast('Objection rejected', 'Voters remain on the list', 'warning'); }}>Reject</Button>
                     <Button size="sm" variant="primary" onClick={() => { update((d) => { d.objections.find((x) => x.id === o.id)!.status = 'Accepted'; }); log('Objection accepted', o.no); toast('Objection accepted', 'Names struck from the final list with the order reference', 'good'); }}>Accept</Button>
                   </div>
