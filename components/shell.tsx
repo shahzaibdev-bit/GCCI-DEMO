@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Bell, Check, ChevronDown, ChevronRight, Command, ExternalLink, LayoutDashboard, PanelLeftClose, PanelLeftOpen, QrCode, RotateCcw, Search, ShieldCheck } from 'lucide-react';
+import { Bell, Check, ChevronDown, ChevronRight, Command, ExternalLink, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, QrCode, RotateCcw, Search, ShieldCheck, X } from 'lucide-react';
 import { NAV, ALL_ITEMS, type NavGroup } from '@/lib/nav';
 import { useDemo, ROLES } from '@/lib/store';
 import { cn, initials, relative } from '@/lib/format';
@@ -28,7 +28,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { state, role, user, setRole, reset } = useDemo();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsedPref, setCollapsed] = useState(false);
+  const [mobileNav, setMobileNav] = useState(false);
+  const [desktop, setDesktop] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const on = () => { setDesktop(mq.matches); if (mq.matches) setMobileNav(false); };
+    on(); mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  // Collapsing only applies on desktop; on phones the sidebar is a full-width drawer.
+  const collapsed = desktop && collapsedPref;
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [panel, setPanel] = useState<'alerts' | 'user' | null>(null);
   const [query, setQuery] = useState('');
@@ -51,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setPanel(null); setSearchOpen(false); setQuery(''); setFlyout(null);
+    setPanel(null); setSearchOpen(false); setQuery(''); setFlyout(null); setMobileNav(false);
     if (activeGroup) setOpen({ [activeGroup.key]: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
@@ -85,8 +95,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh">
-      {/* ---------------- Sidebar ---------------- */}
-      <aside className={cn('sticky top-0 z-30 flex h-dvh shrink-0 flex-col border-r border-[#e4e4e7] bg-[var(--sidebar)] shadow-[2px_0_12px_rgb(0_0_0/4%)] transition-[width] duration-300 ease-[cubic-bezier(.22,1,.36,1)] no-print', collapsed ? 'w-[78px]' : 'w-[292px]')}>
+      {/* ---------------- Sidebar (drawer below lg) ---------------- */}
+      {mobileNav && <div className="fixed inset-0 z-40 bg-[rgb(20_20_23/40%)] lg:hidden" onClick={() => setMobileNav(false)} aria-hidden />}
+      <aside className={cn('fixed inset-y-0 left-0 z-50 flex h-dvh w-[min(292px,86vw)] shrink-0 flex-col border-r border-[#e4e4e7] bg-[var(--sidebar)] shadow-[2px_0_12px_rgb(0_0_0/4%)] transition-[width,transform] duration-300 ease-[cubic-bezier(.22,1,.36,1)] no-print lg:sticky lg:top-0 lg:z-30 lg:translate-x-0',
+        mobileNav ? 'translate-x-0' : '-translate-x-full', collapsed ? 'lg:w-[78px]' : 'lg:w-[292px]')}>
         <div className="p-3 pb-2">
           <div className={cn('flex items-center gap-2.5 rounded-2xl border border-[#e6e6e9] bg-white p-2 shadow-[var(--shadow-card)]', collapsed && 'justify-center')}>
             <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5" aria-label="GCCI ERP dashboard">
@@ -98,7 +110,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
               )}
             </Link>
-            {!collapsed && <button onClick={() => setCollapsed(true)} className="press grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--ink-3)] hover:bg-[#f2f2f3] hover:text-[var(--ink)]" aria-label="Collapse sidebar"><PanelLeftClose className="size-[18px]" /></button>}
+            {!collapsed && desktop && <button onClick={() => setCollapsed(true)} className="press grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--ink-3)] hover:bg-[#f2f2f3] hover:text-[var(--ink)]" aria-label="Collapse sidebar"><PanelLeftClose className="size-[18px]" /></button>}
+            {!desktop && <button onClick={() => setMobileNav(false)} className="press grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--ink-3)] hover:bg-[#f2f2f3] hover:text-[var(--ink)]" aria-label="Close menu"><X className="size-[18px]" /></button>}
           </div>
           {collapsed && <button onClick={() => setCollapsed(false)} className="press mx-auto mt-2 grid size-10 w-full cursor-pointer place-items-center rounded-xl text-[var(--ink-3)] hover:bg-white hover:text-[var(--ink)]" aria-label="Expand sidebar"><PanelLeftOpen className="size-[18px]" /></button>}
         </div>
@@ -191,7 +204,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* ---------------- Main column ---------------- */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 flex h-[68px] items-center gap-4 border-b border-[var(--line)] bg-white/90 px-6 backdrop-blur-md no-print lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[60px] items-center gap-2 border-b border-[var(--line)] bg-white/90 px-3 backdrop-blur-md no-print sm:gap-4 sm:px-6 lg:h-[68px] lg:px-8">
+          <button onClick={() => setMobileNav(true)} className="press grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-white text-[var(--ink-2)] lg:hidden" aria-label="Open menu"><Menu className="size-[18px]" /></button>
           <div className="hidden shrink-0 items-center gap-2 text-[13px] whitespace-nowrap 2xl:flex">
             <span className="font-semibold text-[var(--ink-3)]">{activeGroup?.label ?? 'Overview'}</span>
             <ChevronRight className="size-3.5 text-[#b4b4bb]" />
@@ -201,11 +215,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="relative min-w-0 flex-1 max-w-[420px] 2xl:ml-4">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 size-[17px] -translate-y-1/2 text-[var(--ink-3)]" />
             <input ref={searchRef} value={query} onChange={(e) => { setQuery(e.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
-              placeholder="Search members, NTN, invoices, modules…" className="h-11 w-full rounded-xl border border-transparent bg-[#f4f4f5] pr-16 pl-10 text-[13.5px] font-medium outline-none transition placeholder:text-[#8d8d96] hover:bg-[#efeff1] focus:border-[#111] focus:bg-white focus:shadow-[0_0_0_4px_rgb(17_17_17/6%)]"
+              placeholder="Search members, NTN, invoices…" className="h-10 w-full rounded-xl border border-transparent bg-[#f4f4f5] pr-3 pl-10 sm:pr-16 lg:h-11 text-[13.5px] font-medium outline-none transition placeholder:text-[#8d8d96] hover:bg-[#efeff1] focus:border-[#111] focus:bg-white focus:shadow-[0_0_0_4px_rgb(17_17_17/6%)]"
               onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) router.push(results[0].href); }} />
-            <kbd className="pointer-events-none absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-0.5 rounded-md border border-[#dcdce0] bg-white px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-3)]"><Command className="size-3" />K</kbd>
+            <kbd className="pointer-events-none absolute top-1/2 right-3 hidden sm:flex -translate-y-1/2 items-center gap-0.5 rounded-md border border-[#dcdce0] bg-white px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-3)]"><Command className="size-3" />K</kbd>
             {searchOpen && query && (
-              <div className="anim-pop absolute top-[52px] left-0 w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-1.5 shadow-[var(--shadow-pop)]">
+              <div className="anim-pop fixed top-[64px] right-3 left-3 overflow-hidden rounded-2xl sm:absolute sm:top-[52px] sm:right-auto sm:left-0 sm:w-full border border-[var(--line)] bg-white p-1.5 shadow-[var(--shadow-pop)]">
                 {results.length === 0 && <div className="px-4 py-6 text-center text-[13px] text-[var(--ink-3)]">No matches for “{query}”</div>}
                 {results.map((r) => (
                   <Link key={r.key} href={r.href} className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition-colors hover:bg-[#f4f4f5]">
@@ -218,7 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link href="/member-portal" className="press hidden h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-[#111] px-4 text-[13px] font-bold text-white shadow-[0_2px_6px_rgb(0_0_0/18%)] hover:-translate-y-px hover:bg-black hover:shadow-[0_6px_16px_rgb(0_0_0/22%)] md:flex">
               <ExternalLink className="size-4" />Member portal
             </Link>
@@ -232,13 +246,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <span className="mx-1.5 hidden h-7 w-px bg-[var(--line)] md:block" />
             <div className="relative">
-              <button onClick={() => setPanel(panel === 'user' ? null : 'user')} className={cn('press flex cursor-pointer items-center gap-2.5 rounded-xl border py-1 pr-2.5 pl-1 transition', panel === 'user' ? 'border-[#111] bg-white' : 'border-transparent hover:border-[var(--line)] hover:bg-white')}>
+              <button onClick={() => setPanel(panel === 'user' ? null : 'user')} className={cn('press flex cursor-pointer items-center gap-1.5 rounded-xl border py-1 pr-1.5 pl-1 transition sm:gap-2.5 sm:pr-2.5', panel === 'user' ? 'border-[#111] bg-white' : 'border-transparent hover:border-[var(--line)] hover:bg-white')}>
                 <UserBadge name={user.name} />
                 <span className="hidden text-left leading-tight whitespace-nowrap lg:block"><span className="block text-[13.5px] font-bold">{user.name}</span><span className="block text-[11.5px] font-medium text-[var(--ink-3)]">{role}</span></span>
-                <ChevronDown className={cn('size-4 text-[var(--ink-3)] transition-transform', panel === 'user' && 'rotate-180')} />
+                <ChevronDown className={cn('hidden size-4 text-[var(--ink-3)] transition-transform sm:block', panel === 'user' && 'rotate-180')} />
               </button>
               {panel === 'user' && (
-                <div className="anim-pop absolute top-[54px] right-0 w-[320px] overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[var(--shadow-pop)]">
+                <div className="anim-pop fixed top-[64px] right-3 left-3 z-50 overflow-hidden rounded-2xl sm:absolute sm:top-[54px] sm:right-0 sm:left-auto sm:w-[320px] border border-[var(--line)] bg-white shadow-[var(--shadow-pop)]">
                   <div className="flex items-center gap-3 bg-[#111] px-4 py-4 text-white">
                     <span className="grid size-10 place-items-center rounded-full bg-white text-[14px] font-extrabold text-[#111]">{initials(user.name)}</span>
                     <span className="leading-tight"><span className="block text-[14px] font-bold">{user.name}</span><span className="block text-[12px] text-white/70">{role} · demo session</span></span>
@@ -261,7 +275,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1500px] flex-1 px-6 py-7 lg:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1500px] min-w-0 flex-1 px-3.5 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
       </div>
       <Toaster />
     </div>
@@ -272,7 +286,7 @@ function AlertsPanel({ onClose }: { onClose: () => void }) {
   const { state, update } = useDemo();
   const tone = (t: string) => t === 'critical' ? 'bg-[var(--critical)]' : t === 'warning' ? 'bg-[var(--warning)]' : t === 'good' ? 'bg-[var(--good)]' : 'bg-[var(--series-1)]';
   return (
-    <div className="anim-pop absolute top-[54px] right-0 w-[400px] overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[var(--shadow-pop)]">
+    <div className="anim-pop fixed top-[64px] right-3 left-3 z-50 overflow-hidden rounded-2xl sm:absolute sm:top-[54px] sm:right-0 sm:left-auto sm:w-[400px] border border-[var(--line)] bg-white shadow-[var(--shadow-pop)]">
       <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3.5">
         <span className="text-[14px] font-bold">Notifications</span>
         <button onClick={() => update((d) => d.notices.forEach((n) => (n.read = true)))} className="cursor-pointer rounded-lg px-2 py-1 text-[12px] font-bold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-soft)]">Mark all read</button>

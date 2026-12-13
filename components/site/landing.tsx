@@ -75,19 +75,19 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(ellipse at 30% 40%, black 20%, transparent 70%)' }} />
       <div className="pointer-events-none absolute -top-40 -left-32 size-[620px] rounded-full bg-[var(--accent)] opacity-[0.22] blur-[140px]" />
       <div className="pointer-events-none absolute right-[-120px] bottom-[-200px] size-[520px] rounded-full bg-[#6b1d1f] opacity-40 blur-[120px]" />
-      <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 pt-16 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:pt-24 lg:pb-28">
+      <div className="relative mx-auto grid max-w-[1240px] gap-10 px-5 pt-10 pb-14 sm:pt-14 lg:grid-cols-[1.08fr_.92fr] lg:pt-20 lg:pb-24">
         <div className="anim-fade">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[12px] font-semibold text-white/80 backdrop-blur">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent)] opacity-70" /><span className="relative inline-flex size-2 rounded-full bg-[var(--accent)]" /></span>
             Since 1978 · The voice of Gujranwala’s business community
           </div>
-          <h1 className="mt-6 font-[family-name:var(--font-display)] text-[44px] leading-[1.02] font-extrabold tracking-[-0.045em] sm:text-[64px]">
+          <h1 className="mt-5 font-[family-name:var(--font-display)] text-[34px] leading-[1.05] font-extrabold tracking-[-0.04em] sm:text-[46px] lg:text-[54px]">
             Gujranwala builds.<br /><span className="bg-gradient-to-r from-white via-white to-[#ff8a8c] bg-clip-text text-transparent">GCCI opens the doors.</span>
           </h1>
-          <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed font-medium text-white/70">Membership, visa letters, certificates, buyer enquiries and every circular that affects your business — online, in English or Urdu, at any hour.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/member-portal?join=1" className="group inline-flex h-12 items-center gap-2 rounded-2xl bg-[var(--accent)] px-6 text-[15px] font-bold shadow-[0_12px_32px_rgb(232_40_43/40%)] transition hover:-translate-y-0.5 hover:bg-[var(--accent-ink)]">Become a member<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></Link>
-            <Link href="/member-portal" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-6 text-[15px] font-bold backdrop-blur transition hover:border-white/45 hover:bg-white/10">Member login</Link>
+          <p className="mt-5 max-w-[540px] text-[15px] leading-relaxed font-medium text-white/70 sm:text-[16px]">Membership, visa letters, certificates, buyer enquiries and every circular that affects your business — online, in English or Urdu, at any hour.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/member-portal?join=1" className="group inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-5 text-[14px] font-bold shadow-[0_12px_32px_rgb(232_40_43/40%)] transition hover:-translate-y-0.5 hover:bg-[var(--accent-ink)]">Become a member<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></Link>
+            <Link href="/member-portal" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 text-[14px] font-bold backdrop-blur transition hover:border-white/45 hover:bg-white/10">Member login</Link>
           </div>
           <AskBar />
         </div>
@@ -184,8 +184,8 @@ function Stats() {
     <section className="border-b border-[var(--line)] bg-white">
       <div className="mx-auto grid max-w-[1240px] grid-cols-2 divide-[var(--line)] px-5 md:grid-cols-4 md:divide-x">
         {items.map(([n, l, h], i) => (
-          <Reveal key={l} delay={i * 80} className="px-2 py-8 md:px-8">
-            <div className="font-[family-name:var(--font-display)] text-[36px] font-extrabold tracking-[-0.04em] tnum"><CountUp to={n} />{i === 3 ? '/7' : ''}</div>
+          <Reveal key={l} delay={i * 80} className="px-2 py-5 sm:py-7 md:px-8">
+            <div className="font-[family-name:var(--font-display)] text-[26px] font-extrabold tracking-[-0.04em] tnum sm:text-[32px]"><CountUp to={n} />{i === 3 ? '/7' : ''}</div>
             <div className="mt-1 text-[13.5px] font-bold">{l}</div>
             <div className="text-[12.5px] text-[var(--ink-3)]">{h}</div>
           </Reveal>
@@ -201,26 +201,32 @@ function WhatsOn() {
   const { state } = useDemo();
   const [kind, setKind] = useState<FeedKind>('All');
   const [urdu, setUrdu] = useState<Record<string, boolean>>({});
+  const [more, setMore] = useState(false);
   const feed = useMemo(() => opportunities(state).filter((o) => o.kind !== 'Buyer enquiry'), [state]);
   const shown = kind === 'All' ? feed : feed.filter((o) => o.kind === kind);
   const buyerCount = opportunities(state).filter((o) => o.kind === 'Buyer enquiry').length;
   const events = (state.records.events ?? []).filter((e) => e.status !== 'Completed').slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   return (
-    <section id="whats-on" className="scroll-mt-20 bg-[var(--workspace)] py-20">
+    <section id="whats-on" className="scroll-mt-20 bg-[var(--workspace)] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <Eyebrow>What’s happening at GCCI</Eyebrow>
-            <h2 className="mt-3 max-w-[640px] font-[family-name:var(--font-display)] text-[36px] leading-[1.08] font-extrabold tracking-[-0.035em] sm:text-[44px]">Every notice, event and SRO — explained in plain words.</h2>
-            <p className="mt-3 max-w-[620px] text-[15.5px] text-[var(--ink-3)]">AI turns each government notice into a three-line summary in English and Roman Urdu. Members also get them sorted by their own trade.</p>
+            <h2 className="mt-3 max-w-[640px] font-[family-name:var(--font-display)] text-[26px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:text-[38px]">Every notice, event and SRO — explained in plain words.</h2>
+            <p className="mt-3 max-w-[620px] text-[14.5px] text-[var(--ink-3)] sm:text-[15.5px]">AI turns each government notice into a three-line summary in English and Roman Urdu. Members also get them sorted by their own trade.</p>
           </div>
-          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--line)] bg-white p-1.5">
-            {(['All', 'Event', 'Circular', 'SRO', 'Trade fair'] as FeedKind[]).map((k) => <button key={k} onClick={() => setKind(k)} className={cn('cursor-pointer rounded-xl px-3.5 py-2 text-[13px] font-bold transition', kind === k ? 'bg-[#111] text-white' : 'text-[var(--ink-2)] hover:bg-[#f2f2f3]')}>{k === 'All' ? 'All' : k === 'Event' ? 'Events' : k === 'Circular' ? 'Notices' : k === 'SRO' ? 'SROs' : 'Trade fairs'}</button>)}
+          <div className="thin-scroll flex max-w-full gap-1.5 overflow-x-auto rounded-2xl border border-[var(--line)] bg-white p-1.5">
+            {(['All', 'Event', 'Circular', 'SRO', 'Trade fair'] as FeedKind[]).map((k) => <button key={k} onClick={() => setKind(k)} className={cn('shrink-0 cursor-pointer rounded-xl px-3.5 py-2 text-[13px] font-bold whitespace-nowrap transition', kind === k ? 'bg-[#111] text-white' : 'text-[var(--ink-2)] hover:bg-[#f2f2f3]')}>{k === 'All' ? 'All' : k === 'Event' ? 'Events' : k === 'Circular' ? 'Notices' : k === 'SRO' ? 'SROs' : 'Trade fairs'}</button>)}
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_340px]">
-          <div className="grid gap-4 md:grid-cols-2">
-            {shown.map((o, i) => <Reveal key={o.id} delay={(i % 4) * 60}><FeedCard o={o} urdu={!!urdu[o.id]} toggle={() => setUrdu((u) => ({ ...u, [o.id]: !u[o.id] }))} /></Reveal>)}
+        <div className="mt-7 grid gap-5 sm:mt-10 lg:grid-cols-[1fr_340px]">
+          <div className="grid content-start gap-4 md:grid-cols-2">
+            {(more ? shown : shown.slice(0, 4)).map((o, i) => <Reveal key={o.id} delay={(i % 4) * 60}><FeedCard o={o} urdu={!!urdu[o.id]} toggle={() => setUrdu((u) => ({ ...u, [o.id]: !u[o.id] }))} /></Reveal>)}
+            {shown.length > 4 && (
+              <button onClick={() => setMore((m) => !m)} className="cursor-pointer rounded-2xl border border-[var(--line-strong)] bg-white py-3 text-[13.5px] font-bold text-[var(--ink)] transition hover:border-[#111] md:col-span-2">
+                {more ? 'Show fewer' : `Show all ${shown.length} notices`}
+              </button>
+            )}
             {shown.length === 0 && <div className="col-span-2 rounded-2xl border border-dashed border-[var(--line-strong)] p-10 text-center text-[14px] text-[var(--ink-3)]">Nothing in this category right now.</div>}
           </div>
           <Reveal delay={120} className="space-y-4">
@@ -238,7 +244,7 @@ function WhatsOn() {
             </div>
             <div className="rounded-3xl border border-[var(--line)] bg-white p-6">
               <div className="flex items-center gap-2 text-[12px] font-bold tracking-[0.08em] text-[var(--accent)] uppercase"><Handshake className="size-4" />Members only</div>
-              <div className="mt-2 font-[family-name:var(--font-display)] text-[30px] font-extrabold tracking-[-0.03em]">{buyerCount} buyer enquiries</div>
+              <div className="mt-2 font-[family-name:var(--font-display)] text-[23px] font-extrabold tracking-[-0.03em] sm:text-[27px]">{buyerCount} buyer enquiries</div>
               <p className="mt-1 text-[13.5px] text-[var(--ink-3)]">Foreign and local buyers looking for Gujranwala suppliers. Members see the ones that match their trade, the day they arrive.</p>
               <Link href="/member-portal" className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-bold text-[var(--ink)] hover:text-[var(--accent)]">Sign in to see yours<ArrowUpRight className="size-4" /></Link>
             </div>
@@ -253,12 +259,12 @@ const KIND_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
 export function FeedCard({ o, urdu, toggle, dark }: { o: Opp; urdu: boolean; toggle: () => void; dark?: boolean }) {
   const Icon = KIND_ICON[o.kind] ?? Megaphone;
   return (
-    <article className={cn('group flex h-full flex-col rounded-3xl border p-5 transition duration-300 hover:-translate-y-1', dark ? 'border-white/10 bg-white/[0.04]' : 'border-[var(--line)] bg-white hover:shadow-[var(--shadow-hover)]')}>
+    <article className={cn('group flex h-full flex-col rounded-2xl border p-4 transition duration-300 hover:-translate-y-1 sm:rounded-3xl sm:p-5', dark ? 'border-white/10 bg-white/[0.04]' : 'border-[var(--line)] bg-white hover:shadow-[var(--shadow-hover)]')}>
       <div className="flex items-center justify-between gap-2">
         <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-bold', o.kind === 'SRO' ? 'bg-[#111] text-white' : o.kind === 'Trade fair' ? 'bg-[var(--info-soft)] text-[var(--info-ink)]' : o.kind === 'Event' ? 'bg-[var(--good-soft)] text-[var(--good-ink)]' : o.kind === 'Buyer enquiry' ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]' : 'bg-[var(--warning-soft)] text-[var(--warning-ink)]')}><Icon className="size-3.5" />{o.kind}</span>
         <span className="text-[12px] font-semibold text-[var(--ink-3)]">{date(o.date)}</span>
       </div>
-      <h3 className="mt-3.5 text-[17px] leading-snug font-bold tracking-[-0.02em]">{o.title}</h3>
+      <h3 className="mt-3 text-[16px] leading-snug font-bold tracking-[-0.02em] sm:text-[17px]">{o.title}</h3>
       <div className="mt-1 text-[12.5px] font-semibold text-[var(--ink-3)]">{o.source}</div>
       <div className="mt-3.5 flex-1 rounded-2xl bg-[var(--surface-2)] p-3.5 ring-1 ring-[var(--line)]">
         <div className="mb-1.5 flex items-center justify-between"><span className="inline-flex items-center gap-1 text-[10.5px] font-bold tracking-[0.08em] text-[var(--accent)] uppercase"><Sparkles className="size-3" />AI summary</span>
@@ -274,24 +280,24 @@ export function FeedCard({ o, urdu, toggle, dark }: { o: Opp; urdu: boolean; tog
 const SVC_ICON: Record<string, React.ComponentType<{ className?: string }>> = { visa: Plane, coo: Stamp, invite: Mail, twimc: FileSignature, attest: FileCheck2, verify: BadgeCheck };
 function Services() {
   return (
-    <section id="services" className="scroll-mt-20 bg-white py-20">
+    <section id="services" className="scroll-mt-20 bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal>
           <Eyebrow>Chamber services</Eyebrow>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-[640px] font-[family-name:var(--font-display)] text-[36px] leading-[1.08] font-extrabold tracking-[-0.035em] sm:text-[44px]">Apply from your phone. Collect a letter anyone can verify.</h2>
+            <h2 className="max-w-[640px] font-[family-name:var(--font-display)] text-[26px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:text-[38px]">Apply from your phone. Collect a letter anyone can verify.</h2>
             <p className="max-w-[380px] text-[15px] text-[var(--ink-3)]">Upload a document and AI fills the form. An officer checks and signs. Every letter carries a QR code.</p>
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {SERVICES.map((s, i) => { const I = SVC_ICON[s.key] ?? FileSignature; return (
             <Reveal key={s.key} delay={(i % 3) * 70}>
-              <Link href="/member-portal" className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#111] hover:shadow-[var(--shadow-hover)]">
-                <div className="flex items-start justify-between"><span className="grid size-12 place-items-center rounded-2xl bg-[#f3f3f4] transition group-hover:bg-[var(--accent)] group-hover:text-white"><I className="size-5" /></span><ArrowUpRight className="size-5 text-[var(--ink-3)] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--ink)]" /></div>
-                <h3 className="mt-5 text-[18px] font-bold tracking-[-0.02em]">{s.title}</h3>
+              <Link href="/member-portal" className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-[#111] sm:rounded-3xl sm:p-6 hover:shadow-[var(--shadow-hover)]">
+                <div className="flex items-start justify-between"><span className="grid size-10 place-items-center rounded-xl bg-[#f3f3f4] transition group-hover:bg-[var(--accent)] sm:size-12 sm:rounded-2xl group-hover:text-white"><I className="size-5" /></span><ArrowUpRight className="size-5 text-[var(--ink-3)] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--ink)]" /></div>
+                <h3 className="mt-3 text-[16px] font-bold tracking-[-0.02em] sm:mt-4 sm:text-[16.5px]">{s.title}</h3>
                 <div className="text-[12.5px] font-semibold text-[var(--ink-3)]">{s.urdu}</div>
-                <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-[var(--ink-2)]">{s.ai}</p>
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--line)] pt-4 text-[13px]"><span className="font-bold">PKR {s.fee.toLocaleString('en-PK')}{s.feeNote && <span className="font-medium text-[var(--ink-3)]"> {s.feeNote.startsWith('per') ? s.feeNote : ''}</span>}</span><span className="inline-flex items-center gap-1 font-semibold text-[var(--ink-3)]"><Clock3 className="size-3.5" />{s.time}</span></div>
+                <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-[var(--ink-2)] sm:mt-3">{s.ai}</p>
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3 text-[13px] sm:mt-5 sm:pt-4"><span className="font-bold">PKR {s.fee.toLocaleString('en-PK')}{s.feeNote && <span className="font-medium text-[var(--ink-3)]"> {s.feeNote.startsWith('per') ? s.feeNote : ''}</span>}</span><span className="inline-flex items-center gap-1 font-semibold text-[var(--ink-3)]"><Clock3 className="size-3.5" />{s.time}</span></div>
               </Link>
             </Reveal>
           ); })}
@@ -310,24 +316,24 @@ function Membership() {
     { icon: IdCard, title: 'Approved — card on your phone', text: 'The membership desk approves, usually within a day. Certificate and QR card download instantly.' },
   ];
   return (
-    <section id="membership" className="scroll-mt-20 bg-[#0b0b0c] py-20 text-white">
+    <section id="membership" className="scroll-mt-20 bg-[#0b0b0c] py-12 text-white sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <Eyebrow dark>Membership</Eyebrow>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[36px] leading-[1.08] font-extrabold tracking-[-0.035em] sm:text-[48px]">Join in a day,<br />not a fortnight.</h2>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[26px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:text-[40px]">Join in a day,<br />not a fortnight.</h2>
             <p className="mt-4 max-w-[480px] text-[15.5px] leading-relaxed text-white/65">A member firm can be a proprietorship, partnership, company or AOP engaged in trade, industry or services in the Gujranwala division.</p>
             <div className="mt-8 grid max-w-[520px] grid-cols-2 gap-3">
               {(['Corporate', 'Associate'] as const).map((c) => (
                 <div key={c} className={cn('rounded-3xl p-5 ring-1', c === 'Corporate' ? 'bg-white text-[#111] ring-white' : 'bg-white/[0.05] ring-white/12')}>
                   <div className={cn('text-[12px] font-bold tracking-[0.08em] uppercase', c === 'Corporate' ? 'text-[var(--accent)]' : 'text-white/55')}>{c} class</div>
-                  <div className="mt-2 font-[family-name:var(--font-display)] text-[30px] font-extrabold tracking-[-0.03em]">PKR {FEES.newMember[c].octMar.toLocaleString('en-PK')}</div>
+                  <div className="mt-2 font-[family-name:var(--font-display)] text-[23px] font-extrabold tracking-[-0.03em] sm:text-[27px]">PKR {FEES.newMember[c].octMar.toLocaleString('en-PK')}</div>
                   <div className={cn('text-[12.5px]', c === 'Corporate' ? 'text-[var(--ink-3)]' : 'text-white/50')}>New membership (Oct–Mar) with certificate & card</div>
                   <div className={cn('mt-3 border-t pt-3 text-[13px] font-semibold', c === 'Corporate' ? 'border-[var(--line)]' : 'border-white/10')}>Renewal PKR {FEES.renewal[c].toLocaleString('en-PK')} / year</div>
                 </div>
               ))}
             </div>
-            <Link href="/member-portal?join=1" className="mt-8 inline-flex h-12 items-center gap-2 rounded-2xl bg-[var(--accent)] px-6 text-[15px] font-bold shadow-[0_12px_32px_rgb(232_40_43/35%)] transition hover:-translate-y-0.5 hover:bg-[var(--accent-ink)]">Start your application<ArrowRight className="size-4" /></Link>
+            <Link href="/member-portal?join=1" className="mt-8 inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-5 text-[14px] font-bold shadow-[0_12px_32px_rgb(232_40_43/35%)] transition hover:-translate-y-0.5 hover:bg-[var(--accent-ink)]">Start your application<ArrowRight className="size-4" /></Link>
           </div>
           <ol className="relative space-y-3">
             {steps.map((s, i) => (
@@ -351,12 +357,12 @@ function Directory() {
   const res = useMemo(() => (run ? searchDirectory(state, run) : null), [state, run]);
   const examples = ['Ceiling fans exporter to Africa', 'Sanitary fittings for a hotel in the Gulf', 'Stainless steel cutlery for Germany', 'Basmati rice'];
   return (
-    <section id="directory" className="scroll-mt-20 bg-white py-20">
+    <section id="directory" className="scroll-mt-20 bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal className="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
           <div>
             <Eyebrow>Business directory</Eyebrow>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[36px] leading-[1.08] font-extrabold tracking-[-0.035em] sm:text-[44px]">Looking for a Gujranwala supplier? Just describe it.</h2>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[26px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:text-[38px]">Looking for a Gujranwala supplier? Just describe it.</h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--ink-3)]">Buyers, embassies and other chambers type what they need in plain words. AI understands the product and the market and lists matching member firms — only firms that agreed to be listed.</p>
             <div className="mt-6 flex flex-wrap gap-2">{examples.map((e) => <button key={e} onClick={() => { setQ(e); setRun(e); }} className="cursor-pointer rounded-full border border-[var(--line-strong)] px-3 py-1.5 text-[12.5px] font-semibold text-[var(--ink-2)] transition hover:border-[#111] hover:text-[var(--ink)]">{e}</button>)}</div>
           </div>
@@ -396,12 +402,12 @@ function Verify() {
   const sample = sampleVerifyCode(state);
   const [code, setCode] = useState('');
   return (
-    <section id="verify" className="scroll-mt-20 bg-[var(--workspace)] py-20">
+    <section id="verify" className="scroll-mt-20 bg-[var(--workspace)] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal className="grid items-center gap-10 overflow-hidden rounded-[32px] border border-[var(--line)] bg-white p-8 md:p-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <Eyebrow>For embassies, banks and buyers</Eyebrow>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em]">Is this GCCI letter real? Check in two seconds.</h2>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-[24px] leading-[1.15] font-extrabold tracking-[-0.03em] sm:text-[30px]">Is this GCCI letter real? Check in two seconds.</h2>
             <p className="mt-3 max-w-[520px] text-[15px] text-[var(--ink-3)]">Scan the QR code on any certificate, visa letter or ID card — or type its number. The page shows only what is printed on the document, and whether it is still valid.</p>
             <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) router.push(`/verify/${encodeURIComponent(code.trim().replace(/\//g, '-'))}`); }} className="mt-6 flex max-w-[520px] gap-2">
               <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. GCCI/C/2019/00142" className="h-12 min-w-0 flex-1 rounded-2xl border border-[var(--line-strong)] px-4 font-mono text-[14px] outline-none focus:border-[#111]" aria-label="Document number" />
@@ -425,14 +431,14 @@ function Verify() {
 function Election() {
   const steps = [['Provisional voter list', 'Published · open to objections'], ['Objections & hearings', 'Filed online, decided on record'], ['Nominations', 'Receipt numbers issued instantly'], ['Polling day', 'Fingerprint at the booth · two-officer result release']];
   return (
-    <section id="election" className="scroll-mt-20 bg-white py-20">
+    <section id="election" className="scroll-mt-20 bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1240px] px-5">
         <Reveal className="relative overflow-hidden rounded-[32px] bg-[#0b0b0c] p-8 text-white md:p-12">
           <div className="pointer-events-none absolute -top-32 -right-24 size-[420px] rounded-full bg-[var(--accent)] opacity-25 blur-[110px]" />
           <div className="relative grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-3 py-1 text-[12px] font-bold"><Vote className="size-3.5" />Election 2026-28</div>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em]">One firm, one vote — and a list nobody can quietly change.</h2>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-[24px] leading-[1.15] font-extrabold tracking-[-0.03em] sm:text-[30px]">One firm, one vote — and a list nobody can quietly change.</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-white/65">When the voter list is final, its digital fingerprint is shared with every candidate. If even one name is added or removed later, everyone can see it.</p>
               <Link href="/member-portal" className="mt-6 inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-bold text-[#111] hover:bg-white/90">Check if you can vote<ArrowRight className="size-4" /></Link>
             </div>

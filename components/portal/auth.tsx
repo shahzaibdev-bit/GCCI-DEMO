@@ -393,7 +393,7 @@ export function Join({ account, onCancel, onDone }: { account: PortalAccount; on
 
         {step === 3 && paying !== 'paid' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-2xl bg-[#0b0b0c] p-5 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0b0b0c] p-5 text-white">
               <div><div className="text-[12.5px] text-white/60">{cls} membership · certificate & QR card</div><div className="font-[family-name:var(--font-display)] text-[30px] font-extrabold">{pkr(fee)}</div></div>
               <div className="text-right text-[12px] text-white/60"><div>Firm</div><div className="text-[14px] font-bold text-white">{fixedName ? SAMPLE.firm : firm}</div></div>
             </div>
@@ -425,7 +425,7 @@ export function Join({ account, onCancel, onDone }: { account: PortalAccount; on
       </div>
 
       {paying !== 'paid' && (
-        <div className="mt-7 flex items-center justify-between border-t border-[var(--line)] pt-5">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-5">
           <Button variant="ghost" onClick={() => (step === 0 ? onCancel() : setStep((s) => s - 1))} disabled={paying === 'busy'} icon={<ArrowLeft className="size-4" />}>{step === 0 ? 'Cancel' : 'Back'}</Button>
           {step < 3 ? (
             <Button variant="primary" onClick={() => setStep((s) => s + 1)} disabled={(step === 0 && !firm.trim()) || (step === 1 && (!allScanned || (firm.trim() !== SAMPLE.firm && !fixedName)))}>Continue<ArrowRight className="size-4" /></Button>

@@ -286,7 +286,7 @@ export function ReportsModule() {
         </Card>
       </div>
       <Card className="p-5">
-        <div className="mb-4 flex items-center justify-between"><div className="text-[15px] font-semibold">Report library</div><SearchInput value={q} onChange={setQ} placeholder="Find a report…" className="w-[280px]" /></div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-semibold">Report library</div><SearchInput value={q} onChange={setQ} placeholder="Find a report…" className="w-[280px]" /></div>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {REPORTS.map((g) => {
             const items = g.items.filter((i) => !q || i.toLowerCase().includes(q.toLowerCase()));

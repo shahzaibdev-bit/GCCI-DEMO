@@ -116,7 +116,7 @@ export function MemberProfile({ id }: { id: string }) {
               </div>
               <div className="space-y-3">
                 <div className="rounded-xl border border-[var(--line)] p-4">
-                  <div className="mb-3 flex items-center justify-between"><span className="text-[13px] font-semibold">Membership card</span><IdCard className="size-4 text-[var(--ink-3)]" /></div>
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><span className="text-[13px] font-semibold">Membership card</span><IdCard className="size-4 text-[var(--ink-3)]" /></div>
                   <div className="rounded-xl bg-gradient-to-br from-[#1c1c1e] to-[#000] ring-1 ring-black/10 relative overflow-hidden p-4 text-white">
                     <div className="flex items-center gap-2"><Emblem className="size-7 rounded-full bg-white p-px" /><span className="text-[10px] font-bold tracking-[0.12em] uppercase opacity-85">Gujranwala Chamber of Commerce & Industry</span></div>
                     <div className="mt-3 flex gap-3">
@@ -186,7 +186,7 @@ export function MemberProfile({ id }: { id: string }) {
 
           {tab === 'ledger' && (
             <>
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                 <span className="text-[12.5px] text-[var(--ink-3)]">Member sub-ledger (accounting A6) · running balance</span>
                 <Button size="sm" icon={<Printer className="size-3.5" />} onClick={() => toast('Statement of account generated', 'PDF emailed to the member', 'info')}>Statement</Button>
               </div>

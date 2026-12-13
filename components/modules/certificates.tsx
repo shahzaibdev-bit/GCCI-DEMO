@@ -34,7 +34,7 @@ export function MembershipCertificate({ member }: { member: Member }) {
           </div>
         </div>
       </div>
-      <div className="relative mt-8 flex items-end justify-between">
+      <div className="relative mt-8 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <div className="text-center"><div className="font-[family-name:var(--font-display)] text-[20px] italic text-[#c41a1d]">Shahid Mehmood</div><div className="mt-1 w-40 border-t border-[#111]/40 pt-1 text-[11.5px]">Secretary General</div></div>
         <div className="flex flex-col items-center gap-1"><div className="rounded-md bg-white p-1.5 ring-1 ring-[#111]/30"><QrCode value={serial} size={74} /></div><div className="font-mono text-[10px]">Verify: gcci.org.pk/verify/{serial}</div></div>
         <div className="text-center"><div className="font-[family-name:var(--font-display)] text-[20px] italic text-[#c41a1d]">Haroon R. Butt</div><div className="mt-1 w-40 border-t border-[#111]/40 pt-1 text-[11.5px]">President</div></div>

@@ -47,7 +47,7 @@ export function SecurityModule() {
         {tab === 'integrity' && (
           <div className="grid gap-5 p-5 lg:grid-cols-2">
             <div>
-              <div className="mb-3 flex items-center justify-between"><div className="text-[14px] font-semibold">Integrity checks</div><Button variant="primary" icon={<ShieldCheck className="size-4" />} disabled={checking >= 0} onClick={runCheck}>{checking >= 0 ? 'Checking…' : 'Run check now'}</Button></div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[14px] font-semibold">Integrity checks</div><Button variant="primary" icon={<ShieldCheck className="size-4" />} disabled={checking >= 0} onClick={runCheck}>{checking >= 0 ? 'Checking…' : 'Run check now'}</Button></div>
               <ul className="space-y-2">
                 {checks.map((c, i) => (
                   <li key={c} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2.5 text-[13px]">

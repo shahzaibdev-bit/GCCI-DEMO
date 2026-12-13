@@ -14,25 +14,25 @@ export function Card({ className, children, ...rest }: React.HTMLAttributes<HTML
 
 export function CardHeader({ title, subtitle, actions, className }: { title: React.ReactNode; subtitle?: React.ReactNode; actions?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('flex items-start justify-between gap-4 px-5 pt-4 pb-3', className)}>
-      <div className="min-w-0">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4 pb-3 sm:px-5', className)}>
+      <div className="min-w-0 grow basis-[210px]">
         <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[var(--ink)]">{title}</h3>
         {subtitle && <p className="mt-0.5 text-[12.5px] font-medium text-[var(--ink-3)]">{subtitle}</p>}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+      {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }
 
 export function PageHeader({ no, title, description, actions, crumbs }: { no?: number; title: string; description?: string; actions?: React.ReactNode; crumbs?: React.ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-4 anim-fade">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 anim-fade">
       <div className="min-w-0">
         {crumbs ?? (no ? <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-[var(--ink-2)] uppercase"><span className="size-1.5 rounded-full bg-[var(--accent)]" />Module {String(no).padStart(2, '0')}</div> : null)}
-        <h1 className="font-[family-name:var(--font-display)] text-[28px] font-extrabold tracking-[-0.03em] text-[var(--ink)]">{title}</h1>
-        {description && <p className="mt-1 max-w-3xl text-[14px] font-medium text-[var(--ink-3)]">{description}</p>}
+        <h1 className="font-[family-name:var(--font-display)] text-[22px] leading-tight font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-[28px]">{title}</h1>
+        {description && <p className="mt-1 max-w-3xl text-[13px] font-medium text-[var(--ink-3)] sm:text-[14px]">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">{actions}</div>}
     </div>
   );
 }
@@ -104,14 +104,14 @@ export function StatTile({ label, value, delta, deltaGood = true, hint, icon, on
   const up = delta?.startsWith('+');
   const good = up === deltaGood;
   return (
-    <div className={cn('group hover-lift relative overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-card)] anim-fade', onClick && 'cursor-pointer')} onClick={onClick}>
+    <div className={cn('group hover-lift relative min-w-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-3.5 sm:p-4 shadow-[var(--shadow-card)] anim-fade', onClick && 'cursor-pointer')} onClick={onClick}>
       <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 group-hover:scale-x-100" />
       <div className="flex items-center justify-between gap-2">
         <span className="text-[12.5px] font-semibold text-[var(--ink-3)]">{label}</span>
         {icon && <span className="grid size-8 place-items-center rounded-lg bg-[#f4f4f5] text-[var(--ink-2)] transition-colors duration-200 group-hover:bg-[#111] group-hover:text-white">{icon}</span>}
       </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="font-[family-name:var(--font-display)] text-[26px] font-extrabold tracking-[-0.03em] text-[var(--ink)]">{value}</span>
+        <span className="font-[family-name:var(--font-display)] text-[21px] font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-[26px]">{value}</span>
         {delta && (
           <span className={cn('inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold', good ? 'bg-[var(--good-soft)] text-[var(--good-ink)]' : 'bg-[var(--critical-soft)] text-[var(--critical-ink)]')}>
             {up ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}{delta.replace(/^[+-]/, '')}
@@ -254,9 +254,9 @@ export function SearchInput({ value, onChange, placeholder = 'Search…', classN
 
 export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; count?: number }[] }) {
   return (
-    <div className="inline-flex rounded-xl bg-[#efeff1] p-1">
+    <div className="thin-scroll inline-flex max-w-full overflow-x-auto rounded-xl bg-[#efeff1] p-1">
       {options.map((o) => (
-        <button key={o.value} onClick={() => onChange(o.value)} className={cn('press cursor-pointer rounded-[9px] px-3 py-1.5 text-[12.5px] font-semibold transition-all', value === o.value ? 'bg-[#111] text-white shadow-[0_2px_6px_rgb(0_0_0/18%)]' : 'text-[var(--ink-3)] hover:bg-white/70 hover:text-[var(--ink)]')}>
+        <button key={o.value} onClick={() => onChange(o.value)} className={cn('press shrink-0 cursor-pointer rounded-[9px] px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap transition-all', value === o.value ? 'bg-[#111] text-white shadow-[0_2px_6px_rgb(0_0_0/18%)]' : 'text-[var(--ink-3)] hover:bg-white/70 hover:text-[var(--ink)]')}>
           {o.label}{o.count !== undefined && <span className={cn('ml-1.5 text-[11px] tnum', value === o.value ? 'text-white/70' : 'text-[var(--ink-3)]')}>{o.count}</span>}
         </button>
       ))}
@@ -289,7 +289,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-[rgb(20_20_23/38%)] p-4 backdrop-blur-[2px]" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[rgb(20_20_23/38%)] p-2 backdrop-blur-[2px] sm:p-4" onMouseDown={onClose}>
       <div className="anim-pop flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-pop)]" style={{ maxWidth: width }} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
         <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-4">
           <div>
@@ -298,8 +298,8 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
           </div>
           <IconButton label="Close" onClick={onClose}><X className="size-4" /></IconButton>
         </div>
-        <div className="thin-scroll overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-5 py-3">{footer}</div>}
+        <div className="thin-scroll overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-4 py-3 sm:px-5">{footer}</div>}
       </div>
     </div>
   );
@@ -323,8 +323,8 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
           </div>
           <IconButton label="Close" onClick={onClose}><X className="size-4" /></IconButton>
         </div>
-        <div className="thin-scroll flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-5 py-3">{footer}</div>}
+        <div className="thin-scroll flex-1 overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-4 py-3 sm:px-5">{footer}</div>}
       </aside>
     </div>
   );
@@ -333,7 +333,7 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
 export function Toaster() {
   const { toasts, dismiss } = useDemo();
   return (
-    <div className="pointer-events-none fixed right-4 bottom-4 z-[60] flex w-[340px] flex-col gap-2 no-print">
+    <div className="pointer-events-none fixed right-3 bottom-3 left-3 z-[60] flex flex-col gap-2 no-print sm:right-4 sm:bottom-4 sm:left-auto sm:w-[340px]">
       {toasts.map((t) => {
         const tone = t.tone === 'good' ? 'good' : t.tone === 'warning' ? 'warning' : t.tone === 'critical' ? 'critical' : 'info';
         const { Icon } = TONE_STYLE[tone];
@@ -372,8 +372,33 @@ export function DataTable<T extends { id: string }>({ rows, columns, onRowClick,
   useEffect(() => setPage(0), [rows.length]);
   return (
     <div>
-      <div className="thin-scroll overflow-x-auto">
-        <table className="w-full border-collapse text-[13px]">
+      {/* Phones: each row becomes a card with labelled fields */}
+      <div className="divide-y divide-[#f0f0f2] md:hidden">
+        {visible.map((row) => {
+          const [first, ...rest] = columns;
+          const cellOf = (c: Column<T>) => (c.render ? c.render(row) : String((row as Record<string, unknown>)[c.key] ?? '—'));
+          return (
+            <div key={row.id} onClick={() => onRowClick?.(row)} className={cn('px-4 py-3 text-[13px] transition-colors', onRowClick && 'cursor-pointer active:bg-[#f4f4f5]', selectedId === row.id && 'bg-[#f1f1f3]')}>
+              <div className="min-w-0 font-semibold text-[var(--ink)] [overflow-wrap:anywhere]">{cellOf(first)}</div>
+              {rest.length > 0 && (
+                <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
+                  {rest.map((c) => c.label ? (
+                    <div key={c.key} className="min-w-0">
+                      <dt className="text-[10.5px] font-bold tracking-[0.05em] text-[var(--ink-3)] uppercase">{c.label}</dt>
+                      <dd className="mt-0.5 min-w-0 font-medium text-[var(--ink)] [overflow-wrap:anywhere]">{cellOf(c)}</dd>
+                    </div>
+                  ) : (
+                    <div key={c.key} className="col-span-2 flex flex-wrap justify-end gap-2" onClick={(e) => e.stopPropagation()}>{cellOf(c)}</div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          );
+        })}
+        {rows.length === 0 && <EmptyState title={empty} />}
+      </div>
+      <div className="thin-scroll hidden overflow-x-auto md:block">
+        <table className={cn('w-full border-collapse text-[13px]', columns.length > 5 && 'min-w-[760px]')}>
           <thead>
             <tr className="border-b border-[var(--line)] bg-[#fafafa]">
               {columns.map((c) => (
@@ -387,11 +412,17 @@ export function DataTable<T extends { id: string }>({ rows, columns, onRowClick,
           <tbody>
             {visible.map((row) => (
               <tr key={row.id} onClick={() => onRowClick?.(row)} className={cn('border-b border-[#f0f0f2] last:border-0 transition-colors duration-150 hover:bg-[#f8f8f9]', onRowClick && 'cursor-pointer hover:bg-[#f4f4f5]', selectedId === row.id && 'bg-[#f1f1f3]')}>
-                {columns.map((c) => (
-                  <td key={c.key} className={cn('px-4 align-middle font-medium text-[var(--ink)]', dense ? 'py-2' : 'py-3', c.align === 'right' ? 'text-right tnum' : c.align === 'center' ? 'text-center' : 'text-left')}>
-                    {c.render ? c.render(row) : String((row as Record<string, unknown>)[c.key] ?? '—')}
-                  </td>
-                ))}
+                {columns.map((c, ci) => {
+                  const v = c.render ? c.render(row) : String((row as Record<string, unknown>)[c.key] ?? '—');
+                  // Short plain values (dates, amounts, codes) stay on one line; longer content wraps within a sensible minimum width.
+                  const short = (typeof v === 'string' || typeof v === 'number') && String(v).length <= 24;
+                  return (
+                    <td key={c.key} className={cn('px-4 align-middle font-medium text-[var(--ink)]', dense ? 'py-2' : 'py-3', c.align === 'right' ? 'text-right tnum' : c.align === 'center' ? 'text-center' : 'text-left',
+                      short || c.align === 'right' ? 'whitespace-nowrap' : ci === 0 ? 'min-w-[200px]' : 'min-w-[170px]')}>
+                      {v}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -399,7 +430,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, onRowClick,
         {rows.length === 0 && <EmptyState title={empty} />}
       </div>
       {rows.length > pageSize && (
-        <div className="flex items-center justify-between border-t border-[var(--line)] px-4 py-2.5 text-[12px] text-[var(--ink-3)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-4 py-2.5 text-[12px] text-[var(--ink-3)]">
           <span className="tnum">{p * pageSize + 1}–{Math.min(rows.length, (p + 1) * pageSize)} of {rows.length}</span>
           <div className="flex items-center gap-1">
             <IconButton label="Previous page" disabled={p === 0} onClick={() => setPage(p - 1)} className="disabled:opacity-40"><ChevronLeft className="size-4" /></IconButton>
@@ -446,7 +477,7 @@ export function Portrait({ name, hue, size = 72, className, dim }: { name: strin
 
 export function KV({ items, cols = 2 }: { items: [string, React.ReactNode][]; cols?: 2 | 3 | 4 }) {
   return (
-    <dl className={cn('grid gap-x-6 gap-y-3', cols === 2 ? 'grid-cols-2' : cols === 3 ? 'grid-cols-3' : 'grid-cols-2 md:grid-cols-4')}>
+    <dl className={cn('grid gap-x-6 gap-y-3', cols === 2 ? 'grid-cols-2' : cols === 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 md:grid-cols-4')}>
       {items.map(([k, v]) => (
         <div key={k} className="min-w-0">
           <dt className="text-[11.5px] font-semibold text-[var(--ink-3)]">{k}</dt>

@@ -41,7 +41,7 @@ export function OppCard({ o }: { o: Opp }) {
       <h3 className="mt-3 text-[16px] leading-snug font-bold tracking-[-0.015em]">{o.title}</h3>
       <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink-3)]">{o.source} · {date(o.date)}</div>
       <div className="mt-3 rounded-2xl bg-[var(--surface-2)] p-3.5 ring-1 ring-[var(--line)]">
-        <div className="mb-1 flex items-center justify-between"><span className="inline-flex items-center gap-1 text-[10.5px] font-bold tracking-[0.08em] text-[var(--accent)] uppercase"><Sparkles className="size-3" />In short</span><button onClick={() => setUr(!ur)} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-bold text-[var(--ink-2)] hover:bg-white"><Languages className="size-3.5" />{ur ? 'English' : 'Roman Urdu'}</button></div>
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1 text-[10.5px] font-bold tracking-[0.08em] text-[var(--accent)] uppercase"><Sparkles className="size-3" />In short</span><button onClick={() => setUr(!ur)} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-bold text-[var(--ink-2)] hover:bg-white"><Languages className="size-3.5" />{ur ? 'English' : 'Roman Urdu'}</button></div>
         <p className="text-[13.5px] leading-relaxed text-[var(--ink-2)]">{ur ? o.summaryUr : o.summaryEn}</p>
       </div>
       {more && <p className="anim-fade mt-3 text-[13px] leading-relaxed text-[var(--ink-2)]">{o.detail}</p>}

@@ -117,7 +117,7 @@ function Overview() {
         </div>
       </div>
       <div>
-        <div className="mb-3 flex items-baseline justify-between"><div className="text-[13px] font-semibold">The 21 accounting sub-modules</div><div className="text-[12px] text-[var(--ink-3)]">Click any linked sub-module to open it</div></div>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><div className="text-[13px] font-semibold">The 21 accounting sub-modules</div><div className="text-[12px] text-[var(--ink-3)]">Click any linked sub-module to open it</div></div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
           {SUBMODULES.map((s) => {
             const inner = (
@@ -289,7 +289,7 @@ function TrialBalance() {
   const { rows, surplusBf, totalDr, totalCr } = useLedger();
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <div className="text-[12.5px] text-[var(--ink-3)]">As at {date(nowIso())} · posted vouchers only · opening balances from 1 July 2026</div>
         <Button size="sm" onClick={() => toast('Trial balance exported', 'Excel with drill-down by voucher', 'info')}>Export</Button>
       </div>

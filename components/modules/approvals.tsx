@@ -38,7 +38,7 @@ export function ApprovalsModule() {
         <StatTile label="Signed in as" value={<span className="text-[17px]">{role}</span>} hint={canApprove ? 'Can approve' : 'Cannot approve — switch role from the top bar'} />
       </div>
       {!canApprove && <div className="mb-4"><Notice tone="warning" title={`${role} cannot approve`}>Switch to Secretary General, President or Accounts Officer from the user menu to try the two-officer flow.</Notice></div>}
-      <div className="mb-3 flex items-center justify-between"><Segmented value={filter} onChange={setFilter} options={(['Pending', 'Approved', 'Rejected'] as const).map((s) => ({ value: s, label: s, count: state.approvals.filter((a) => a.status === s).length }))} /></div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><Segmented value={filter} onChange={setFilter} options={(['Pending', 'Approved', 'Rejected'] as const).map((s) => ({ value: s, label: s, count: state.approvals.filter((a) => a.status === s).length }))} /></div>
       <div className="grid gap-3 xl:grid-cols-2">
         {rows.length === 0 && <Card className="col-span-2 py-12 text-center text-[13px] text-[var(--ink-3)]">Nothing here.</Card>}
         {rows.map((a) => (
@@ -62,11 +62,11 @@ export function ApprovalsModule() {
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[var(--ink-3)]">
               <span className="flex items-center gap-1.5"><Avatar name={a.requestedBy} size={20} />Requested by {a.requestedBy.split(' (')[0]} · {relative(a.requested)}</span>
             </div>
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               {Array.from({ length: a.required }, (_, i) => {
                 const ap = a.approvals[i];
                 return (
-                  <div key={i} className={cn('flex flex-1 items-center gap-2 rounded-lg border px-2.5 py-2 text-[12px]', ap ? 'border-[var(--good)]/30 bg-[var(--good-soft)] text-[var(--good-ink)]' : 'border-dashed border-[var(--line-strong)] text-[var(--ink-3)]')}>
+                  <div key={i} className={cn('flex min-w-[150px] flex-1 items-center gap-2 rounded-lg border px-2.5 py-2 text-[12px]', ap ? 'border-[var(--good)]/30 bg-[var(--good-soft)] text-[var(--good-ink)]' : 'border-dashed border-[var(--line-strong)] text-[var(--ink-3)]')}>
                     {ap ? <UserCheck className="size-4" /> : <ShieldCheck className="size-4" />}
                     <span className="min-w-0 truncate">{ap ? `${ap.by.split(' (')[0]} · ${dateTime(ap.at)}` : `Approver ${i + 1} — waiting`}</span>
                   </div>

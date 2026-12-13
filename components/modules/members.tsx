@@ -293,7 +293,7 @@ function RegisterWizard({ onClose }: { onClose: () => void }) {
         <div className="space-y-3">
           {people.map((p, i) => (
             <div key={i} className="rounded-xl border border-[var(--line)] p-4">
-              <div className="mb-3 flex items-center justify-between"><span className="text-[13px] font-semibold">{i === 0 ? 'Authorized representative' : `Person ${i + 1}`}</span>{i > 0 && <button className="cursor-pointer text-[12px] text-[var(--critical-ink)]" onClick={() => setPeople(people.filter((_, k) => k !== i))}>Remove</button>}</div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><span className="text-[13px] font-semibold">{i === 0 ? 'Authorized representative' : `Person ${i + 1}`}</span>{i > 0 && <button className="cursor-pointer text-[12px] text-[var(--critical-ink)]" onClick={() => setPeople(people.filter((_, k) => k !== i))}>Remove</button>}</div>
               <div className="grid grid-cols-3 gap-3">
                 <Field label="Full name *"><Input value={p.name} onChange={(e) => setPeople(people.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} /></Field>
                 <Field label="Father / husband name"><Input value={p.relation} onChange={(e) => setPeople(people.map((x, k) => (k === i ? { ...x, relation: e.target.value } : x)))} /></Field>

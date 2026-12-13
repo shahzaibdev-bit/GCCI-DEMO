@@ -70,7 +70,7 @@ export function AccountHome({ account, demo, startJoin, onSignOut, onOpenMember 
 
             <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
               <div className="rounded-3xl border border-[var(--line)] bg-white p-5">
-                <div className="mb-3 flex items-center justify-between"><div className="text-[15px] font-bold">Happening at GCCI</div><span className="text-[12px] text-[var(--ink-3)]">Public notices</span></div>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-bold">Happening at GCCI</div><span className="text-[12px] text-[var(--ink-3)]">Public notices</span></div>
                 <ul className="divide-y divide-[var(--line)]">
                   {opportunities(state).slice(0, 5).map((o) => { const locked = o.kind === 'Buyer enquiry'; return (
                     <li key={o.id} className="flex items-center gap-3 py-2.5">

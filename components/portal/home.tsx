@@ -91,7 +91,7 @@ export function HomePage() {
 
       <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
         <Card className="p-5">
-          <div className="mb-3 flex items-center justify-between"><div className="text-[15px] font-bold">Quick actions</div></div>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-bold">Quick actions</div></div>
           <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
             {([['Pay dues', Landmark, () => pay()], ['Visa letter', Plane, () => go('services', 'visa')], ['Cert. of Origin', Stamp, () => go('services', 'coo')], ['Certificate', BadgeCheck, () => go('membership')], ['Upload doc', Upload, () => setUpload(true)], ['Ask GCCI', Sparkles, () => openChat()]] as const).map(([l, I, f]) => (
               <button key={l} onClick={f} className="group flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--line)] p-3 text-center transition hover:-translate-y-0.5 hover:border-[#111] hover:shadow-[var(--shadow-hover)]"><span className={cn('grid size-10 place-items-center rounded-xl transition', l === 'Ask GCCI' ? 'bg-[var(--accent)] text-white' : 'bg-[#f2f2f3] group-hover:bg-[#111] group-hover:text-white')}><I className="size-[18px]" /></span><span className="text-[11.5px] leading-tight font-bold">{l}</span></button>
@@ -103,17 +103,17 @@ export function HomePage() {
 
       <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
         <div>
-          <div className="mb-3 flex items-end justify-between"><div><div className="text-[15px] font-bold">For your trade</div><div className="text-[12.5px] text-[var(--ink-3)]">Matched to <span className="font-semibold text-[var(--ink-2)]">{m.sector}</span> · summaries by AI</div></div><button onClick={() => go('opportunities')} className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-bold hover:text-[var(--accent)]">See all {opp.all.length}<ChevronRight className="size-4" /></button></div>
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-1.5"><div><div className="text-[15px] font-bold">For your trade</div><div className="text-[12.5px] text-[var(--ink-3)]">Matched to <span className="font-semibold text-[var(--ink-2)]">{m.sector}</span> · summaries by AI</div></div><button onClick={() => go('opportunities')} className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-bold hover:text-[var(--accent)]">See all {opp.all.length}<ChevronRight className="size-4" /></button></div>
           <div className="grid gap-3 md:grid-cols-2">{opp.all.slice(0, 2).map((o) => <OppCard key={o.id} o={o} />)}</div>
         </div>
         <div className="space-y-5">
           <Card className="p-5">
-            <div className="mb-2 flex items-center justify-between"><div className="text-[15px] font-bold">My requests</div><button onClick={() => go('services')} className="cursor-pointer text-[12.5px] font-bold text-[var(--ink-3)] hover:text-[var(--ink)]">All</button></div>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-bold">My requests</div><button onClick={() => go('services')} className="cursor-pointer text-[12.5px] font-bold text-[var(--ink-3)] hover:text-[var(--ink)]">All</button></div>
             {requests.length === 0 && <p className="py-4 text-[13px] text-[var(--ink-3)]">No requests yet. Apply for a visa letter or CoO from Services.</p>}
             <ul className="divide-y divide-[var(--line)]">{requests.map((r) => <li key={r.id} className="flex items-center gap-3 py-2.5"><FileText className="size-4 text-[var(--ink-3)]" /><div className="min-w-0 flex-1"><div className="truncate text-[13px] font-bold">{r.type}</div><div className="text-[11.5px] text-[var(--ink-3)]">{r.no} · {date(r.submitted)}</div></div><StatusPill status={r.status} /></li>)}</ul>
           </Card>
           <Card className="p-5">
-            <div className="mb-2 flex items-center justify-between"><div className="text-[15px] font-bold">Coming up</div><button onClick={() => go('events')} className="cursor-pointer text-[12.5px] font-bold text-[var(--ink-3)] hover:text-[var(--ink)]">Events</button></div>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-bold">Coming up</div><button onClick={() => go('events')} className="cursor-pointer text-[12.5px] font-bold text-[var(--ink-3)] hover:text-[var(--ink)]">Events</button></div>
             <ul className="space-y-2.5">{events.map((e) => { const d = new Date(String(e.date)); const reg = registered.includes(e.id); return (
               <li key={e.id} className="flex items-center gap-3"><div className="grid w-11 shrink-0 place-items-center rounded-xl bg-[#f2f2f3] py-1 text-center"><span className="text-[9.5px] font-bold text-[var(--accent)] uppercase">{d.toLocaleString('en', { month: 'short' })}</span><span className="text-[16px] leading-none font-extrabold">{d.getDate()}</span></div><div className="min-w-0 flex-1"><div className="truncate text-[13px] font-bold">{String(e.title)}</div><div className="text-[11.5px] text-[var(--ink-3)]">{Number(e.fee) ? pkr(Number(e.fee)) : 'Free for members'}</div></div>
                 {reg ? <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--good-ink)]"><Check className="size-3.5" />Going</span> : <Button size="sm" onClick={() => { setRegistered((r) => [...r, e.id]); update((dd) => { const ev = dd.records.events.find((x) => x.id === e.id); if (ev) ev.registered = Number(ev.registered) + 1; }); toast('Registered', `${String(e.title)} · QR ticket in Events`, 'good'); }}>Register</Button>}
@@ -215,7 +215,7 @@ export function MembershipPage() {
 
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <Card className="p-5">
-          <div className="mb-3 flex items-center justify-between"><div className="text-[15px] font-bold">Documents</div><Button size="sm" icon={<Camera className="size-3.5" />} onClick={() => setUpload(true)}>Upload</Button></div>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><div className="text-[15px] font-bold">Documents</div><Button size="sm" icon={<Camera className="size-3.5" />} onClick={() => setUpload(true)}>Upload</Button></div>
           <ul className="divide-y divide-[var(--line)]">{m.documents.slice(0, 8).map((d) => <li key={d.id} className="flex items-center gap-3 py-2.5 text-[13px]"><FileText className="size-4 shrink-0 text-[var(--ink-3)]" /><div className="min-w-0 flex-1"><div className="truncate font-semibold">{d.type}</div><div className="text-[11.5px] text-[var(--ink-3)]">{d.source} · {date(d.uploaded)}{d.expiry ? ` · expires ${date(d.expiry)}` : ''}</div></div><StatusPill status={d.status} /></li>)}</ul>
         </Card>
         <Card className="p-5">

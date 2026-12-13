@@ -205,7 +205,7 @@ function ApplyDrawer({ s, onClose }: { s: ServiceDef; onClose: () => void }) {
           )}
           {phase === 'pay' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-2xl bg-[#0b0b0c] p-5 text-white"><div><div className="text-[12.5px] text-white/60">{s.title}</div><div className="font-[family-name:var(--font-display)] text-[28px] font-extrabold">{pkr(s.fee)}</div></div><Receipt className="size-7 text-white/40" /></div>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0b0b0c] p-5 text-white"><div><div className="text-[12.5px] text-white/60">{s.title}</div><div className="font-[family-name:var(--font-display)] text-[28px] font-extrabold">{pkr(s.fee)}</div></div><Receipt className="size-7 text-white/40" /></div>
               {(['1Bill', 'Card', 'JazzCash', 'Easypaisa'] as PaymentChannel[]).map((c) => <button key={c} onClick={() => setChannel(c)} className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 p-3 text-left', channel === c ? 'border-[#111]' : 'border-[var(--line)]')}><span className={cn('grid size-5 place-items-center rounded-full border-2', channel === c ? 'border-[#111] bg-[#111]' : 'border-[var(--line-strong)]')}>{channel === c && <Check className="size-3 text-white" strokeWidth={3} />}</span><span className="text-[13.5px] font-bold">{c}</span></button>)}
             </div>
           )}
